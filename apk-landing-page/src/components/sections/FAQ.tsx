@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const faqs = [
   {
@@ -24,18 +24,26 @@ const faqs = [
 ];
 
 export function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
-    <section className="py-24 bg-[#09030f]">
-      <div className="container px-4 md:px-6 mx-auto max-w-3xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+    <section className="py-32 bg-background border-b border-border">
+      <div className="container px-4 md:px-6 mx-auto max-w-4xl">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground mb-4">
             Common Questions
           </h2>
         </div>
 
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
-            <FAQItem key={idx} question={faq.q} answer={faq.a} />
+            <FAQItem 
+              key={idx} 
+              question={faq.q} 
+              answer={faq.a} 
+              isOpen={openIndex === idx}
+              onToggle={() => setOpenIndex(openIndex === idx ? null : idx)}
+            />
           ))}
         </div>
       </div>
@@ -43,26 +51,64 @@ export function FAQ() {
   );
 }
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-
+function FAQItem({ 
+  question, 
+  answer, 
+  isOpen, 
+  onToggle 
+}: { 
+  question: string; 
+  answer: string; 
+  isOpen: boolean; 
+  onToggle: () => void; 
+}) {
   return (
-    <div className="border border-[#2e104f] rounded-2xl overflow-hidden bg-[#12051f]/50">
+    <div 
+      className={`border rounded-xl bg-card transition-colors duration-300 ${
+        isOpen ? "border-accent/40 bg-accent/[0.02]" : "border-border hover:border-foreground/30 hover:bg-black/[0.02]"
+      }`}
+    >
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 text-left"
+        onClick={onToggle}
+        className="w-full flex items-center justify-between p-6 md:p-8 text-left outline-none group"
       >
-        <span className="text-lg font-bold text-white">{question}</span>
-        <ChevronDown 
-          className={`w-5 h-5 text-purple-400 transition-transform ${isOpen ? "rotate-180" : ""}`} 
-        />
+        <span className="text-xl font-serif font-bold text-foreground pr-8">{question}</span>
+        
+        {/* Animated Icon */}
+        <motion.div
+          animate={{ rotate: isOpen ? 45 : 0 }}
+          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-300 ${
+            isOpen 
+              ? "bg-accent text-background border-accent" 
+              : "bg-transparent text-accent border-border group-hover:border-accent"
+          }`}
+        >
+          <Plus className="w-4 h-4" />
+        </motion.div>
       </button>
       
-      {isOpen && (
-        <div className="px-6 pb-6 text-purple-200/60 leading-relaxed">
-          {answer}
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+            className="overflow-hidden"
+          >
+            <motion.div 
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 }}
+              className="px-6 md:px-8 pb-8 text-muted-foreground leading-relaxed text-lg"
+            >
+              {answer}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

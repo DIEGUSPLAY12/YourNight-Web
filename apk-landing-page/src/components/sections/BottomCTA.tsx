@@ -1,59 +1,91 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Download, Plus, Check } from "lucide-react";
 
 export function BottomCTA() {
   return (
-    <section className="py-40 bg-[#09030f] relative overflow-hidden">
-      <div className="absolute inset-0 bg-fuchsia-600/5 blur-[200px] rounded-full pointer-events-none transform -translate-y-1/2" />
-      
-      <div className="container px-4 md:px-6 mx-auto max-w-4xl relative z-10 text-center space-y-12">
-        <motion.div
-          initial={{ opacity: 0, transform: "translateY(16px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-          className="inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-medium border border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300"
-        >
-          Get Started
-        </motion.div>
+    <section className="py-32 lg:py-48 bg-card relative overflow-hidden border-b border-border">
+      {/* Decorative large monogram */}
+      <div className="absolute -right-32 -bottom-32 text-[400px] font-serif font-bold text-foreground/5 leading-none select-none pointer-events-none">
+        YN
+      </div>
 
-        <motion.h2 
-          initial={{ opacity: 0, transform: "translateY(16px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: [0.23, 1, 0.32, 1] }}
-          className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]"
-        >
-          Ready to make your next night out legendary?
-        </motion.h2>
-        
-        <motion.p 
-          initial={{ opacity: 0, transform: "translateY(16px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: [0.23, 1, 0.32, 1] }}
-          className="text-xl md:text-2xl text-purple-200/60 max-w-2xl mx-auto font-medium"
-        >
-          Stop losing memories in chaotic group chats. Start tracking, start voting, and crown the MVP.
-        </motion.p>
-        
-        <motion.div
-          initial={{ opacity: 0, transform: "translateY(16px) scale(0.97)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ type: "spring", duration: 0.6, bounce: 0.15, delay: 0.24 }}
-          className="pt-8"
-        >
-          {/* Button-in-Button Architecture */}
-          <button className="group relative mx-auto pl-8 pr-2 py-2 bg-white text-black rounded-full font-bold text-xl overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-6 shadow-[0_0_60px_-15px_rgba(217,70,239,0.5)]">
-            <span className="relative z-10">Download APK Now</span>
-            <div className="w-14 h-14 rounded-full bg-black/5 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-black/10">
-              <Download className="w-6 h-6 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-y-[2px]" />
-            </div>
-          </button>
-        </motion.div>
+      <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+          
+          <div className="space-y-10">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex rounded-full px-4 py-1.5 text-xs uppercase tracking-widest font-bold border border-border bg-background text-muted-foreground"
+            >
+              Get Started
+            </motion.div>
+
+            <motion.h2 
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-foreground leading-[1.05]"
+            >
+              Make your next night out <span className="text-accent italic pr-2">legendary.</span>
+            </motion.h2>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+            >
+              <button className="group relative pl-8 pr-2 py-2 bg-foreground text-background rounded-full font-bold text-xl overflow-hidden transition-transform duration-300 active:scale-[0.98] flex items-center gap-6">
+                <span className="relative z-10">Download APK</span>
+                <div className="w-14 h-14 rounded-full bg-background/10 flex items-center justify-center transition-transform duration-300 group-hover:bg-background/20">
+                  <Download className="w-6 h-6 transition-transform duration-300 group-hover:translate-y-[2px]" />
+                </div>
+              </button>
+            </motion.div>
+          </div>
+
+          <div className="relative h-full min-h-[300px] hidden lg:block">
+            {/* Floating Composition */}
+            <motion.div 
+              initial={{ opacity: 0, y: 40, rotate: -5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: -12 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, type: "spring" }}
+              className="absolute top-10 left-10 bg-background border border-border p-4 rounded-xl shadow-2xl w-64 z-20"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-xl">👑</div>
+                <div>
+                  <p className="font-bold text-sm">Laura won MVP</p>
+                  <p className="text-xs text-muted-foreground">Saturday Night</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 40, rotate: 5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 8 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.1, type: "spring" }}
+              className="absolute bottom-10 right-10 bg-background border border-border p-4 rounded-xl shadow-2xl w-64 z-10"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-bold text-sm">Drinks Tracked</span>
+                <span className="text-accent font-serif font-bold">12</span>
+              </div>
+              <div className="w-full bg-card h-2 rounded-full overflow-hidden">
+                <div className="bg-accent w-3/4 h-full" />
+              </div>
+            </motion.div>
+          </div>
+
+        </div>
       </div>
     </section>
   );

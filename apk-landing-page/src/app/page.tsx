@@ -9,7 +9,7 @@ import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-black overflow-x-hidden">
+    <main className="flex min-h-screen flex-col bg-background overflow-x-hidden">
       <HeroSection />          {/* 2. Hero Section */}
       <FeaturesSection />      {/* 3 & 4. Value Proposition / Features */}
       <StepsSection />         {/* 6. How It Works */}

@@ -1,61 +1,95 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { Check, QrCode } from "lucide-react";
 
 export function Pricing() {
   return (
-    <section className="py-24 bg-[#09030f] border-t border-[#2e104f]">
-      <div className="container px-4 md:px-6 mx-auto max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Simple Pricing
-          </h2>
-          <p className="text-purple-200/60 text-lg">No ads, no tracking. Just pure fun.</p>
-        </div>
+    <section className="py-32 bg-card border-b border-border overflow-hidden">
+      <div className="container px-4 md:px-6 mx-auto max-w-7xl">
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
+          
+          <div className="lg:col-span-5 space-y-6">
+            <motion.h2 
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground"
+            >
+              Simple Pricing.
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg md:text-xl leading-relaxed"
+            >
+              We believe your memories shouldn't be held hostage by subscriptions. No ads. No tracking. Just pure, competitive fun with your friends.
+            </motion.p>
+          </div>
 
-        <div className="max-w-md mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="p-8 rounded-3xl bg-[#12051f] border border-fuchsia-500/30 relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 p-4">
-              <span className="bg-fuchsia-500/20 text-fuchsia-400 text-xs font-bold px-3 py-1 rounded-full border border-fuchsia-500/30">
-                100% Free
-              </span>
-            </div>
+          <div className="lg:col-span-6 lg:col-start-7 relative">
+            {/* Background Structural Accent */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#E8E3D9_1px,transparent_1px),linear-gradient(to_bottom,#E8E3D9_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-40 -rotate-3 rounded-3xl" />
             
-            <h3 className="text-2xl font-bold text-white mb-2">Early Adopter</h3>
-            <div className="flex items-baseline gap-1 mb-6">
-              <span className="text-5xl font-bold text-white">$0</span>
-              <span className="text-purple-300/50">/ forever</span>
-            </div>
-            
-            <p className="text-purple-200/60 mb-8 pb-8 border-b border-[#2e104f]">
-              Everything you need to turn your group's nights out into a competitive game.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 16, rotate: -3 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 2 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="relative z-10 max-w-md mx-auto lg:ml-auto p-8 rounded-xl bg-background border border-border shadow-2xl"
+            >
+              {/* Ticket Header */}
+              <div className="flex justify-between items-start border-b border-dashed border-border pb-6 mb-6">
+                <div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground mb-1">Early Adopter</h3>
+                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Lifetime Access</p>
+                </div>
+                <div className="bg-foreground text-background font-bold text-sm px-3 py-1 rounded-full">
+                  100% Free
+                </div>
+              </div>
+              
+              <div className="flex items-baseline gap-2 mb-8">
+                <span className="text-6xl font-serif font-bold text-foreground">$0</span>
+                <span className="text-muted-foreground font-medium">/ forever</span>
+              </div>
+              
+              <ul className="space-y-4 mb-8 text-sm font-medium">
+                {[
+                  "Unlimited events and drinks tracking",
+                  "Private group chat",
+                  "MVP voting & Monthly Rankings",
+                  "Offline syncing",
+                  "Shared photo gallery",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-4 text-foreground">
+                    <div className="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 text-accent" strokeWidth={3} />
+                    </div>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <ul className="space-y-4 mb-8">
-              {[
-                "Unlimited events and drinks tracking",
-                "Private group chat",
-                "MVP voting & Monthly Rankings",
-                "Offline syncing",
-                "Shared photo gallery (30-day retention)",
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-purple-100">
-                  <CheckCircle2 className="w-5 h-5 text-fuchsia-400 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              {/* Ticket Footer / Barcode */}
+              <div className="border-t border-dashed border-border pt-6 mt-2 flex items-center justify-between">
+                <div className="flex flex-col gap-1">
+                  <div className="flex gap-1">
+                    {[1,0,1,1,0,1,0,0,1,1,1,0,1].map((bar, i) => (
+                      <div key={i} className={`h-8 ${bar ? 'w-1.5' : 'w-0.5'} bg-foreground rounded-sm`} />
+                    ))}
+                  </div>
+                  <span className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase text-center">YN-84920</span>
+                </div>
+                <button className="bg-foreground text-background font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity">
+                  Download
+                </button>
+              </div>
+            </motion.div>
+          </div>
 
-            <button className="w-full py-4 rounded-full bg-white text-black font-bold hover:bg-neutral-200 transition-colors">
-              Download the APK
-            </button>
-          </motion.div>
         </div>
       </div>
     </section>
