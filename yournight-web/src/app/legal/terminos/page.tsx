@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Terminos() {
   return (
     <>
@@ -25,7 +27,7 @@ export default function Terminos() {
 
       <h2>3. Creación de Cuenta y Privacidad</h2>
       <p>
-        Para utilizar YourNight deberás crear una cuenta y unirte a un grupo a través de un enlace de invitación privado. Eres responsable de mantener la confidencialidad de tus credenciales. Toda la información introducida deberá ser veraz. Para conocer cómo tratamos tus datos personales, visita nuestra <a href="/legal/privacidad">Política de Privacidad</a>.
+        Para utilizar YourNight deberás crear una cuenta y unirte a un grupo a través de un enlace de invitación privado. Eres responsable de mantener la confidencialidad de tus credenciales. Toda la información introducida deberá ser veraz. Para conocer cómo tratamos tus datos personales, visita nuestra <Link href="/legal/privacidad">Política de Privacidad</Link>.
       </p>
 
       <h2>4. Reglas de Conducta y Contenido del Usuario</h2>
