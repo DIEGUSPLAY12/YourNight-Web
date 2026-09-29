@@ -1,4 +1,5 @@
 import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -14,6 +15,13 @@ export function Footer() {
         <p className="text-muted-foreground text-sm text-center md:text-left font-medium">
           &copy; {new Date().getFullYear()} YourNight. All rights reserved. Must be 18+ to use.
         </p>
+
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+          <Link href="/legal/aviso-legal" className="text-muted-foreground hover:text-accent transition-colors">Aviso Legal</Link>
+          <Link href="/legal/privacidad" className="text-muted-foreground hover:text-accent transition-colors">Privacidad</Link>
+          <Link href="/legal/cookies" className="text-muted-foreground hover:text-accent transition-colors">Cookies</Link>
+          <Link href="/legal/terminos" className="text-muted-foreground hover:text-accent transition-colors">Términos de Uso</Link>
+        </div>
 
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
