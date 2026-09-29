@@ -1,14 +1,43 @@
 "use client";
 
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Download, ShieldCheck, Trophy, Sparkles } from "lucide-react";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    
+    tl.from(".hero-content > *", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      delay: 0.1
+    })
+    .from(".hero-mockup", {
+      x: 30,
+      opacity: 0,
+      duration: 1,
+      rotation: 5
+    }, "-=0.6")
+    .from(".hero-accent", {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.6,
+      ease: "back.out(1.7)"
+    }, "-=0.4");
+  }, { scope: sectionRef });
+
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center pt-32 pb-24 overflow-hidden border-b border-border">
+    <section ref={sectionRef} className="relative min-h-[100dvh] flex items-center justify-center pt-32 pb-24 overflow-hidden border-b border-border">
       <div className="container px-4 md:px-6 relative z-10 mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
           
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-10">
+          <div className="hero-content lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card text-foreground text-xs font-semibold tracking-widest uppercase">
               <Sparkles className="w-3.5 h-3.5 text-accent" strokeWidth={2.5} />
               <span>Version 1.2</span>
@@ -24,9 +53,9 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4 w-full sm:w-auto">
-              <button className="group relative w-full sm:w-auto pl-8 pr-2 py-2 bg-foreground text-background rounded-full font-bold text-lg overflow-hidden transition-transform duration-300 active:scale-[0.98] flex items-center justify-center gap-6">
+              <button className="group relative w-full sm:w-auto pl-8 pr-2 py-2 bg-accent text-accent-foreground rounded-full font-bold text-lg overflow-hidden transition-transform duration-300 active:scale-[0.98] flex items-center justify-center gap-6">
                 <span className="relative z-10">Download APK</span>
-                <div className="w-12 h-12 rounded-full bg-background/10 flex items-center justify-center transition-transform duration-300 group-hover:bg-background/20">
+                <div className="w-12 h-12 rounded-full bg-accent-foreground/10 flex items-center justify-center transition-transform duration-300 group-hover:bg-accent-foreground/20">
                   <Download className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-[2px]" />
                 </div>
               </button>
@@ -40,7 +69,7 @@ export function HeroSection() {
 
           <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:ml-auto">
             {/* Structural Mockup */}
-            <div className="p-3 rounded-t-[3rem] rounded-b-[3rem] bg-card border border-border shadow-2xl shadow-black/5 transform -rotate-2 hover:rotate-0 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]">
+            <div className="hero-mockup p-3 rounded-t-[3rem] rounded-b-[3rem] bg-card border border-border shadow-2xl shadow-black/5 transform -rotate-2 hover:rotate-0 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="relative aspect-[9/16] w-full rounded-[calc(3rem-0.75rem)] bg-background border border-border overflow-hidden">
                 {/* Minimal Header */}
                 <div className="absolute top-0 inset-x-0 h-16 border-b border-border bg-card/80 backdrop-blur-md flex items-center px-6 z-20">
@@ -77,7 +106,7 @@ export function HeroSection() {
             </div>
             
             {/* Structural Accent Element */}
-            <div className="absolute -right-6 top-1/4 bg-card border border-border px-5 py-4 rounded-xl shadow-xl transform rotate-3">
+            <div className="hero-accent absolute -right-6 top-1/4 bg-card border border-border px-5 py-4 rounded-xl shadow-xl transform rotate-3">
               <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-1">Status</p>
               <p className="text-sm font-serif font-bold text-foreground">Event Live</p>
             </div>

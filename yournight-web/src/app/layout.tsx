@@ -32,9 +32,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased bg-background text-foreground min-h-screen selection:bg-accent/30 selection:text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased bg-background text-foreground min-h-screen selection:bg-accent/30 selection:text-foreground relative`}
       >
-        <div className="bg-grain fixed inset-0 pointer-events-none z-50"></div>
+        {/* Grain overlay */}
+        <div className="bg-grain fixed inset-0 pointer-events-none z-[100] mix-blend-screen opacity-10"></div>
+        
+        {/* Asymmetrical Ambient Lighting (Club Glow) */}
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+          <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#4C1D95] opacity-20 blur-[140px] mix-blend-screen" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#9F1239] opacity-[0.15] blur-[140px] mix-blend-screen" />
+        </div>
+
         <SmoothScroll>
           <Header />
           {children}

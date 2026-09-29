@@ -1,8 +1,12 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { Plus } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const faqs = [
   {
@@ -25,25 +29,54 @@ const faqs = [
 
 export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    gsap.from(".faq-header", {
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 75%",
+        toggleActions: "play none none reverse"
+      },
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power2.out"
+    });
+
+    gsap.from(".faq-item", {
+      scrollTrigger: {
+        trigger: ".faq-list",
+        start: "top 80%",
+        toggleActions: "play none none reverse"
+      },
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power2.out"
+    });
+  }, { scope: sectionRef });
 
   return (
-    <section className="py-32 bg-background border-b border-border">
+    <section ref={sectionRef} className="py-32 bg-background border-b border-border">
       <div className="container px-4 md:px-6 mx-auto max-w-4xl">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground mb-4">
+          <h2 className="faq-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground mb-4">
             Common Questions
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="faq-list space-y-4">
           {faqs.map((faq, idx) => (
-            <FAQItem 
-              key={idx} 
-              question={faq.q} 
-              answer={faq.a} 
-              isOpen={openIndex === idx}
-              onToggle={() => setOpenIndex(openIndex === idx ? null : idx)}
-            />
+            <div key={idx} className="faq-item">
+              <FAQItem 
+                question={faq.q} 
+                answer={faq.a} 
+                isOpen={openIndex === idx}
+                onToggle={() => setOpenIndex(openIndex === idx ? null : idx)}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -74,41 +107,26 @@ function FAQItem({
       >
         <span className="text-xl font-serif font-bold text-foreground pr-8">{question}</span>
         
-        {/* Animated Icon */}
-        <motion.div
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-          className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-300 ${
+        {/* Animated Icon via CSS */}
+        <div
+          className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
             isOpen 
-              ? "bg-accent text-background border-accent" 
+              ? "bg-accent text-background border-accent rotate-45" 
               : "bg-transparent text-accent border-border group-hover:border-accent"
           }`}
         >
           <Plus className="w-4 h-4" />
-        </motion.div>
+        </div>
       </button>
       
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0 }}
-            animate={{ height: "auto" }}
-            exit={{ height: 0 }}
-            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-            className="overflow-hidden"
-          >
-            <motion.div 
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 }}
-              className="px-6 md:px-8 pb-8 text-muted-foreground leading-relaxed text-lg"
-            >
-              {answer}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* CSS Grid Animated Accordion */}
+      <div className={`grid transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+        <div className="overflow-hidden">
+          <div className="px-6 md:px-8 pb-8 text-muted-foreground leading-relaxed text-lg">
+            {answer}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

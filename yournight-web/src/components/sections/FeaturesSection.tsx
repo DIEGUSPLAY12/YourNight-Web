@@ -1,47 +1,67 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { WifiOff, MessageSquare, Trophy, Clock, Check, Users } from "lucide-react";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function FeaturesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    // Header animation
+    gsap.from(".feature-header", {
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 75%",
+        toggleActions: "play none none reverse"
+      },
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power2.out"
+    });
+
+    // Grid items staggered animation
+    gsap.from(".feature-card", {
+      scrollTrigger: {
+        trigger: ".feature-grid",
+        start: "top 80%",
+        toggleActions: "play none none reverse"
+      },
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power2.out"
+    });
+  }, { scope: sectionRef });
+
   return (
-    <section className="py-32 relative bg-background border-b border-border overflow-hidden">
+    <section ref={sectionRef} className="py-32 relative bg-background border-b border-border overflow-hidden">
       {/* Subtle Background Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#E8E3D9_1px,transparent_1px),linear-gradient(to_bottom,#E8E3D9_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20 pointer-events-none" />
 
       <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
         <div className="mb-20 max-w-3xl">
-          <motion.div 
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground mb-6"
-          >
+          <div className="feature-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground mb-6">
             Core Experience
-          </motion.div>
+          </div>
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]"
-          >
+          <h2 className="feature-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
             Not just another social app. It's a <span className="text-accent italic">multiplayer</span> journal.
-          </motion.h2>
+          </h2>
         </div>
 
         {/* Asymmetrical Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-[24rem] gap-6">
+        <div className="feature-grid grid grid-cols-1 md:grid-cols-12 auto-rows-[24rem] gap-6">
           
           {/* Feature 1: Large Left Card (Gamify) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="md:col-span-7 bg-card rounded-2xl border border-border p-8 flex flex-col justify-between relative overflow-hidden group"
-          >
+          <div className="feature-card md:col-span-7 bg-card rounded-2xl border border-border p-8 flex flex-col justify-between relative overflow-hidden group">
             <div className="relative z-10 max-w-md">
               <div className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center mb-6">
                 <Trophy className="w-5 h-5 text-accent" />
@@ -74,16 +94,10 @@ export function FeaturesSection() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Feature 2: Top Right (Chat) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="md:col-span-5 bg-card rounded-2xl border border-border p-8 flex flex-col relative overflow-hidden"
-          >
+          <div className="feature-card md:col-span-5 bg-card rounded-2xl border border-border p-8 flex flex-col relative overflow-hidden">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center">
                 <MessageSquare className="w-5 h-5 text-foreground" />
@@ -104,16 +118,10 @@ export function FeaturesSection() {
                 Yep. 🏆
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Feature 3: Bottom Left (Offline) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="md:col-span-4 bg-card rounded-2xl border border-border p-8 flex flex-col relative overflow-hidden"
-          >
+          <div className="feature-card md:col-span-4 bg-card rounded-2xl border border-border p-8 flex flex-col relative overflow-hidden">
             <div className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center mb-6">
               <WifiOff className="w-5 h-5 text-foreground" />
             </div>
@@ -127,16 +135,10 @@ export function FeaturesSection() {
               <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Pending Sync (3)</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Feature 4: Bottom Right (Journal) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="md:col-span-8 bg-background border border-border rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden"
-          >
+          <div className="feature-card md:col-span-8 bg-background border border-border rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden">
             <div className="flex-1 space-y-4 relative z-10">
               <div className="inline-flex items-center gap-2 px-2 py-1 bg-card border border-border rounded text-xs font-bold uppercase tracking-widest text-foreground">
                 <Clock className="w-3 h-3 text-accent" /> History
@@ -148,7 +150,7 @@ export function FeaturesSection() {
             </div>
             
             {/* UI Mockup: Summary Ticket */}
-            <div className="w-64 bg-card border border-border rounded-lg shadow-lg rotate-3 p-4 shrink-0">
+            <div className="w-64 bg-card border border-border rounded-lg shadow-lg rotate-3 p-4 shrink-0 hover:rotate-0 transition-transform duration-500">
               <div className="border-b border-border border-dashed pb-3 mb-3 text-center">
                 <h4 className="font-serif font-bold text-foreground">Event Summary</h4>
                 <p className="text-xs text-muted-foreground mt-1">Oct 24 • 11:30 PM</p>
@@ -168,7 +170,7 @@ export function FeaturesSection() {
                 <span className="text-xs font-bold">100% Attendance</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

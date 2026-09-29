@@ -105,7 +105,7 @@ export function StepsSection() {
                       <span className="font-bold text-sm">Going</span>
                       <span className="font-serif font-bold text-accent">5 / 8</span>
                     </div>
-                    <button className="w-full py-3 bg-foreground text-background font-bold text-sm rounded-lg flex items-center justify-center gap-2 group-hover:bg-accent transition-colors">
+                    <button className="w-full py-3 bg-accent text-accent-foreground font-bold text-sm rounded-lg flex items-center justify-center gap-2 hover:bg-accent/90 transition-colors">
                       RSVP <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -153,7 +153,7 @@ export function StepsSection() {
                     ))}
                     
                     {/* Floating Badge */}
-                    <div className="absolute -left-8 top-1/2 bg-foreground text-background text-xs font-bold px-3 py-1.5 rounded shadow-lg rotate-[-5deg] group-hover:-rotate-[-10deg] group-hover:scale-110 transition-transform">
+                    <div className="absolute -left-8 top-1/2 bg-accent text-accent-foreground text-xs font-bold px-3 py-1.5 rounded shadow-lg rotate-[-5deg] group-hover:-rotate-[-10deg] group-hover:scale-110 transition-transform">
                       +1 Cocktail
                     </div>
                   </div>

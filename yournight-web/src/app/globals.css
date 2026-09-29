@@ -5,25 +5,25 @@
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-playfair);
   
-  --color-background: #FDFBF7; /* Warm cream */
-  --color-foreground: #1A1814; /* Deep espresso / near-black */
-  --color-card: #F4F1EA; /* Slightly darker cream for cards */
-  --color-card-foreground: #1A1814;
-  --color-border: #E8E3D9; /* Subtle warm border */
+  --color-background: #0A090C; /* Warm Obsidian */
+  --color-foreground: #F3F1E7; /* Bone White */
+  --color-card: #131118; /* Cooler Slate-Violet */
+  --color-card-foreground: #F3F1E7;
+  --color-border: #232029; /* Crisp but desaturated border */
   
-  --color-primary: #1A1814; /* Primary buttons are dark */
-  --color-primary-foreground: #FDFBF7;
+  --color-primary: #5B21B6; /* Deep Violet */
+  --color-primary-foreground: #F3F1E7;
   
-  --color-accent: #B94522; /* Burnt orange / Terracotta accent */
-  --color-accent-foreground: #FFFFFF;
+  --color-accent: #6D28D9; /* Accent Violet */
+  --color-accent-foreground: #F3F1E7;
 
-  --color-muted: #E8E3D9;
-  --color-muted-foreground: #6B655B; /* Warm grey text */
+  --color-muted: #1A1721;
+  --color-muted-foreground: #A39C95; /* Warm, grounded grey */
 }
 
 :root {
-  --background: #FDFBF7;
-  --foreground: #1A1814;
+  --background: #0A090C;
+  --foreground: #F3F1E7;
 }
 
 body {
