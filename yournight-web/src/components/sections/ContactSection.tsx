@@ -5,9 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, AlertCircle, Mail, MapPin, Loader2, ArrowRight } from "lucide-react";
+import { CheckCircle2, AlertCircle, Mail, Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Script from "next/script";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +22,36 @@ export function ContactSection() {
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [touched, setTouched] = useState<{ [key: string]: boolean }>({});
+
+  const validateField = (name: string, value: string | boolean) => {
+    let error = "";
+    if (name === "name" && typeof value === "string" && !value.trim()) error = "Name is required";
+    if (name === "email" && typeof value === "string") {
+      if (!value.trim()) error = "Email is required";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = "Invalid email format";
+    }
+    if (name === "message" && typeof value === "string" && !value.trim()) error = "Message is required";
+    if (name === "privacy" && typeof value === "boolean" && !value) error = "You must accept the privacy policy";
+    return error;
+  };
+
+  const handleBlur = (field: string) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    const value = field === "privacy" ? acceptedPrivacy : formData[field as keyof typeof formData];
+    const error = validateField(field, value);
+    setErrors(prev => ({ ...prev, [field]: error }));
+  };
+
+  const handleChange = (field: string, value: string | boolean) => {
+    if (field === "privacy") setAcceptedPrivacy(value as boolean);
+    else setFormData(prev => ({ ...prev, [field]: value }));
+    
+    if (touched[field]) {
+      const error = validateField(field, value);
+      setErrors(prev => ({ ...prev, [field]: error }));
+    }
+  };
 
   useGSAP(() => {
     gsap.from(".contact-elem", {
@@ -40,16 +70,18 @@ export function ContactSection() {
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Invalid email format";
-    }
-    if (!formData.message.trim()) newErrors.message = "Message is required";
-    if (!acceptedPrivacy) newErrors.privacy = "You must accept the privacy policy";
+    const newTouched: { [key: string]: boolean } = { name: true, email: true, message: true, privacy: true };
     
+    newErrors.name = validateField("name", formData.name);
+    newErrors.email = validateField("email", formData.email);
+    newErrors.message = validateField("message", formData.message);
+    newErrors.privacy = validateField("privacy", acceptedPrivacy);
+    
+    // Remove empty errors
+    Object.keys(newErrors).forEach(k => { if (!newErrors[k]) delete newErrors[k]; });
+
     setErrors(newErrors);
+    setTouched(newTouched);
     return Object.keys(newErrors).length === 0;
   };
 
@@ -81,25 +113,19 @@ export function ContactSection() {
 
   return (
     <section ref={sectionRef} className="py-32 bg-background border-b border-border relative overflow-hidden">
-      {/* Cloudflare Turnstile Script */}
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           
           {/* Left Column: Info */}
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <div className="contact-elem inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground">
-                Get in touch
-              </div>
-              <h2 className="contact-elem text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-                Let's make <br /> nights <span className="text-accent italic">legendary.</span>
-              </h2>
-              <p className="contact-elem text-muted-foreground text-lg leading-relaxed max-w-md">
-                Have questions about the app, want to report a bug, or just want to say hi? We'd love to hear from you.
-              </p>
-            </div>
+          <div className="space-y-8 lg:pt-4">
+            <SectionHeader
+              animationClass="contact-elem"
+              alignment="left"
+              eyebrow="Get in touch"
+              headingPrefix="Let's make nights"
+              accentText="legendary."
+              subtitle="Have questions about the app, want to report a bug, or just want to say hi? We'd love to hear from you."
+            />
 
             <div className="contact-elem space-y-6 pt-4">
               <div className="flex items-center gap-4 group">
@@ -115,7 +141,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Column: Form */}
-          <div className="contact-elem bg-card border border-border p-6 md:p-10 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.2)] relative overflow-hidden">
+          <div className="contact-elem bg-card/40 backdrop-blur-xl border border-border/50 p-6 md:p-10 rounded-2xl shadow-[0_0_80px_rgba(109,40,217,0.07)] relative overflow-hidden">
             <AnimatePresence mode="wait">
               {status === "success" ? (
                 <motion.div
@@ -173,11 +199,16 @@ export function ContactSection() {
                       id="name"
                       name="name"
                       value={formData.name}
-                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      onBlur={() => handleBlur("name")}
+                      onChange={(e) => handleChange("name", e.target.value)}
                       placeholder="Jane Doe"
-                      className={`w-full bg-background border ${errors.name ? 'border-red-500' : 'border-border focus:border-accent'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all`}
+                      className={`w-full bg-background border ${errors.name ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300`}
                     />
-                    {errors.name && <p className="text-xs text-red-400 font-bold mt-1">{errors.name}</p>}
+                    <AnimatePresence>
+                      {errors.name && (
+                        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="text-xs text-red-400 font-bold mt-1">{errors.name}</motion.p>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   <div className="space-y-1.5">
@@ -187,11 +218,16 @@ export function ContactSection() {
                       id="email"
                       name="email"
                       value={formData.email}
-                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                      onBlur={() => handleBlur("email")}
+                      onChange={(e) => handleChange("email", e.target.value)}
                       placeholder="jane@example.com"
-                      className={`w-full bg-background border ${errors.email ? 'border-red-500' : 'border-border focus:border-accent'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all`}
+                      className={`w-full bg-background border ${errors.email ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300`}
                     />
-                    {errors.email && <p className="text-xs text-red-400 font-bold mt-1">{errors.email}</p>}
+                    <AnimatePresence>
+                      {errors.email && (
+                        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="text-xs text-red-400 font-bold mt-1">{errors.email}</motion.p>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   <div className="space-y-1.5">
@@ -200,16 +236,18 @@ export function ContactSection() {
                       id="message"
                       name="message"
                       value={formData.message}
-                      onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                      onBlur={() => handleBlur("message")}
+                      onChange={(e) => handleChange("message", e.target.value)}
                       placeholder="How can we help you?"
                       rows={4}
-                      className={`w-full bg-background border ${errors.message ? 'border-red-500' : 'border-border focus:border-accent'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all resize-none`}
+                      className={`w-full bg-background border ${errors.message ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300 resize-none`}
                     />
-                    {errors.message && <p className="text-xs text-red-400 font-bold mt-1">{errors.message}</p>}
+                    <AnimatePresence>
+                      {errors.message && (
+                        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="text-xs text-red-400 font-bold mt-1">{errors.message}</motion.p>
+                      )}
+                    </AnimatePresence>
                   </div>
-
-                  {/* Turnstile Widget (Privacy-friendly spam protection) */}
-                  <div className="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY_HERE" data-theme="dark"></div>
 
                   {/* GDPR Consent */}
                   <div className="space-y-1">
@@ -218,11 +256,12 @@ export function ContactSection() {
                         <input
                           type="checkbox"
                           checked={acceptedPrivacy}
-                          onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+                          onBlur={() => handleBlur("privacy")}
+                          onChange={(e) => handleChange("privacy", e.target.checked)}
                           className="peer sr-only"
                         />
                         <div className={`w-5 h-5 border rounded bg-background transition-colors flex items-center justify-center ${
-                          errors.privacy ? 'border-red-500' : 'border-border peer-checked:bg-accent peer-checked:border-accent group-hover:border-accent/50'
+                          errors.privacy ? 'border-red-500 shadow-[0_0_10px_rgba(239,68,68,0.2)]' : 'border-border peer-checked:bg-accent peer-checked:border-accent group-hover:border-accent/50'
                         }`}>
                           <CheckCircle2 className={`w-3.5 h-3.5 text-accent-foreground opacity-0 scale-50 transition-all ${acceptedPrivacy ? 'opacity-100 scale-100' : ''}`} />
                         </div>
@@ -231,7 +270,11 @@ export function ContactSection() {
                         I have read and accept the <Link href="/legal/privacidad" className="text-accent hover:underline">Privacy Policy</Link>.
                       </span>
                     </label>
-                    {errors.privacy && <p className="text-xs text-red-400 font-bold ml-8">{errors.privacy}</p>}
+                    <AnimatePresence>
+                      {errors.privacy && (
+                        <motion.p initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="text-xs text-red-400 font-bold ml-8">{errors.privacy}</motion.p>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   {/* Web3Forms Data Processing Note */}

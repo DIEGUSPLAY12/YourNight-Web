@@ -4,7 +4,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CalendarClock, Wine, BarChart3, Plus, ArrowRight, Check } from "lucide-react";
+import { CalendarClock, Wine, BarChart3, Plus, ArrowRight, Check, Crown } from "lucide-react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,16 +57,14 @@ export function StepsSection() {
       <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
         
         {/* Centered Header */}
-        <div className="max-w-3xl mx-auto text-center mb-24 space-y-6">
-          <div className="step-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground">
-            How It Works
-          </div>
-          <h2 className="step-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-            A night on <br className="hidden md:block" /> <span className="text-accent italic">YourNight.</span>
-          </h2>
-          <p className="step-header text-muted-foreground text-lg leading-relaxed mx-auto max-w-md">
-            Three steps to make your nights legendary, without spending the whole night glued to your phone.
-          </p>
+        <div className="mb-24">
+          <SectionHeader
+            animationClass="step-header"
+            eyebrow="How It Works"
+            headingPrefix="A night on"
+            accentText="YourNight."
+            subtitle="Three steps to make your nights legendary, without spending the whole night glued to your phone."
+          />
         </div>
 
         {/* Alternating Timeline */}
@@ -200,8 +199,8 @@ export function StepsSection() {
 
                   <div className="bg-background border border-border p-4 rounded-xl shadow-inner relative max-w-sm">
                     <div className="text-center mb-4">
-                      <div className="inline-block w-10 h-10 rounded-full bg-accent/10 border border-border flex items-center justify-center mb-2">
-                        <span className="text-lg">👑</span>
+                      <div className="inline-flex w-10 h-10 rounded-full bg-accent/10 border border-border items-center justify-center mb-2">
+                        <Crown className="w-5 h-5 text-accent" />
                       </div>
                       <h4 className="font-serif font-bold text-sm">Cast your MVP Vote</h4>
                     </div>

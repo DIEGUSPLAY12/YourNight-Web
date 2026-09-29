@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Plus } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -64,14 +65,13 @@ export function FAQ() {
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         
         {/* Premium Header Treatment */}
-        <div className="max-w-2xl mx-auto text-center mb-20 space-y-6">
-          <div className="faq-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground">
-            The Details
-          </div>
-          <h2 className="faq-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-            Common <span className="text-accent italic">Questions.</span>
-          </h2>
-          <div className="faq-header w-12 h-1 bg-accent/50 mx-auto rounded-full mt-4" />
+        <div className="mb-20">
+          <SectionHeader
+            animationClass="faq-header"
+            eyebrow="The Details"
+            headingPrefix="Common"
+            accentText="Questions."
+          />
         </div>
 
         {/* 2-Column Desktop Grid for rhythm/variation */}

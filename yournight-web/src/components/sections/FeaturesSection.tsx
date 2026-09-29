@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WifiOff, MessageSquare, Trophy, Clock, Check, Users } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,14 +48,15 @@ export function FeaturesSection() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#E8E3D9_1px,transparent_1px),linear-gradient(to_bottom,#E8E3D9_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20 pointer-events-none" />
 
       <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
-        <div className="mb-20 max-w-3xl">
-          <div className="feature-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground mb-6">
-            Core Experience
-          </div>
-          
-          <h2 className="feature-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-            Not just another social app. It's a <span className="text-accent italic">multiplayer</span> journal.
-          </h2>
+        <div className="mb-20">
+          <SectionHeader
+            animationClass="feature-header"
+            alignment="left"
+            eyebrow="Core Experience"
+            headingPrefix="Not just another social app. It's a"
+            accentText="multiplayer"
+            headingSuffix="journal."
+          />
         </div>
 
         {/* Asymmetrical Bento Grid */}
@@ -115,7 +117,7 @@ export function FeaturesSection() {
               </div>
               <div className="bg-foreground text-background p-3 rounded-2xl rounded-tr-none text-sm self-end ml-auto w-fit shadow-sm relative">
                 <span className="absolute -top-2 -left-2 bg-accent text-white text-[10px] font-bold px-1.5 rounded-full z-20 shadow-md">MVP</span>
-                Yep. 🏆
+                Yep. <Trophy className="w-5 h-5 inline-block ml-1 text-accent" />
               </div>
             </div>
           </div>

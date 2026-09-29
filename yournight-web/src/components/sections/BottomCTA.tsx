@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Download, Plus, Check } from "lucide-react";
+import { Download, Plus, Check, Crown } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,7 +86,9 @@ export function BottomCTA() {
             {/* Floating Composition */}
             <div className="cta-floating-1 absolute top-10 left-10 bg-background border border-border p-4 rounded-xl shadow-2xl w-64 z-20 transform -rotate-12 hover:-rotate-6 transition-transform duration-500">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-xl">👑</div>
+                <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center">
+                  <Crown className="w-5 h-5" />
+                </div>
                 <div>
                   <p className="font-bold text-sm">Laura won MVP</p>
                   <p className="text-xs text-muted-foreground">Saturday Night</p>

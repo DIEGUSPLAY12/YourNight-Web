@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Check, QrCode } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,13 +45,15 @@ export function Pricing() {
       <div className="container px-4 md:px-6 mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
           
-          <div className="pricing-text lg:col-span-5 space-y-6">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground">
-              Simple Pricing.
-            </h2>
-            <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-              We believe your memories shouldn't be held hostage by subscriptions. No ads. No tracking. Just pure, competitive fun with your friends.
-            </p>
+          <div className="lg:col-span-5">
+            <SectionHeader
+              animationClass="pricing-text"
+              alignment="left"
+              eyebrow="Pricing"
+              accentText="Simple"
+              headingSuffix="Pricing."
+              subtitle="We believe your memories shouldn't be held hostage by subscriptions. No ads. No tracking. Just pure, competitive fun with your friends."
+            />
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7 relative">

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Quote } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -63,16 +64,14 @@ export function SocialProof() {
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
       <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-20 space-y-6">
-          <div className="proof-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground">
-            Wall of Fame
-          </div>
-          <h2 className="proof-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
-            Loved by friend groups.
-          </h2>
-          <p className="proof-header text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
-            Don't just take our word for it. See what early adopters are saying about their nights out.
-          </p>
+        <div className="mb-20">
+          <SectionHeader
+            animationClass="proof-header"
+            eyebrow="Wall of Fame"
+            headingPrefix="Loved by"
+            accentText="friend groups."
+            subtitle="Don't just take our word for it. See what early adopters are saying about their nights out."
+          />
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
