@@ -12,7 +12,7 @@ export default function Privacidad() {
         <li><strong>Identidad:</strong> [FULL NAME OR COMPANY NAME]</li>
         <li><strong>NIF/CIF:</strong> [NIF/CIF]</li>
         <li><strong>Dirección postal:</strong> [ADDRESS]</li>
-        <li><strong>Correo electrónico:</strong> [CONTACT EMAIL]</li>
+        <li><strong>Correo electrónico:</strong> luismarionag858@gmail.com</li>
       </ul>
 
       <h2>2. ¿Qué datos personales recopilamos?</h2>
@@ -55,7 +55,7 @@ export default function Privacidad() {
         <li><strong>Portabilidad:</strong> Solicitar que te entreguemos tus datos en un formato estructurado.</li>
       </ul>
       <p>
-        Para ejercer estos derechos, puedes enviar un correo electrónico a <strong>[CONTACT EMAIL]</strong>, adjuntando una copia de tu DNI o documento equivalente para verificar tu identidad. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si consideras que el tratamiento no se ajusta a la normativa vigente.
+        Para ejercer estos derechos, puedes enviar un correo electrónico a <strong>luismarionag858@gmail.com</strong>, adjuntando una copia de tu DNI o documento equivalente para verificar tu identidad. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si consideras que el tratamiento no se ajusta a la normativa vigente.
       </p>
     </>
   );

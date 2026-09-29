@@ -12,7 +12,7 @@ export default function AvisoLegal() {
         <li><strong>Titular:</strong> [FULL NAME OR COMPANY NAME]</li>
         <li><strong>NIF/CIF:</strong> [NIF/CIF]</li>
         <li><strong>Domicilio:</strong> [ADDRESS]</li>
-        <li><strong>Correo electrónico de contacto:</strong> [CONTACT EMAIL]</li>
+        <li><strong>Correo electrónico de contacto:</strong> luismarionag858@gmail.com</li>
       </ul>
 
       <h2>2. Objeto</h2>

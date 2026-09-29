@@ -48,7 +48,7 @@ export default function Terminos() {
         Dado que los grupos de YourNight son privados, no moderamos el contenido de forma proactiva. Sin embargo, nos reservamos el derecho de eliminar cualquier contenido y/o suspender la cuenta de aquellos usuarios que infrinjan los presentes términos, a nuestra sola discreción.
       </p>
       <p>
-        Si un usuario identifica contenido ilícito o que vulnera sus derechos, puede comunicarlo al administrador escribiendo a <strong>[CONTACT EMAIL]</strong> para que sea retirado inmediatamente, indicando el evento y detalles de la infracción.
+        Si un usuario identifica contenido ilícito o que vulnera sus derechos, puede comunicarlo al administrador escribiendo a <strong>luismarionag858@gmail.com</strong> para que sea retirado inmediatamente, indicando el evento y detalles de la infracción.
       </p>
 
       <h2>6. Propiedad Intelectual</h2>

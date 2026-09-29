@@ -108,7 +108,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Email Us</p>
-                  <a href="mailto:hello@yournight.app" className="text-lg font-serif font-bold hover:text-accent transition-colors">hello@yournight.app</a>
+                  <a href="mailto:luismarionag858@gmail.com" className="text-lg font-serif font-bold hover:text-accent transition-colors">luismarionag858@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -153,7 +153,7 @@ export function ContactSection() {
                   className="space-y-6"
                 >
                   {/* Web3Forms required inputs */}
-                  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE" />
+                  <input type="hidden" name="access_key" value="9f4ca6ef-4284-4981-b7f3-b251bd9d0ea9" />
                   <input type="hidden" name="subject" value="New Contact Form Submission - YourNight" />
                   <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
 
