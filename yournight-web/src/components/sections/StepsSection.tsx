@@ -1,185 +1,207 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { CalendarClock, Wine, BarChart3, Plus, ArrowRight, Check } from "lucide-react";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function StepsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 75%",
+        toggleActions: "play none none reverse"
+      }
+    });
+
+    tl.from(".step-header", {
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.1
+    });
+
+    // Animate each step card sequentially
+    const steps = gsap.utils.toArray('.step-container');
+    steps.forEach((step: any, i) => {
+      gsap.from(step, {
+        scrollTrigger: {
+          trigger: step,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+    });
+  }, { scope: sectionRef });
+
   return (
-    <section className="py-32 bg-background border-b border-border overflow-hidden">
-      <div className="container px-4 md:px-6 mx-auto max-w-7xl">
-        <div className="mb-24 space-y-6 max-w-2xl">
-          <motion.h2 
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground mb-4"
-          >
-            A night on YourNight
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-muted-foreground text-lg md:text-xl"
-          >
-            Three steps to make your nights legendary, without spending the whole night glued to your phone.
-          </motion.p>
-        </div>
+    <section ref={sectionRef} className="py-32 bg-background border-b border-border overflow-hidden relative">
+      {/* Background grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#E8E3D9_1px,transparent_1px),linear-gradient(to_bottom,#E8E3D9_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20 pointer-events-none" />
 
-        <div className="space-y-32 relative">
-          {/* Vertical Connecting Line */}
-          <div className="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-border border-dashed border-l border-border bg-transparent z-0" />
-
-          {/* Step 1 */}
-          <div className="grid lg:grid-cols-12 gap-12 items-center relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-5 lg:text-right flex flex-col lg:items-end"
-            >
-              <div className="w-12 h-12 bg-card border border-border flex items-center justify-center rounded-xl mb-6 shadow-sm">
-                <CalendarClock className="w-5 h-5 text-foreground" />
-              </div>
-              <div className="flex items-center gap-3 mb-3 lg:flex-row-reverse">
-                <span className="text-sm font-bold text-accent uppercase tracking-widest">Step 01</span>
-                <span className="w-8 h-px bg-border hidden lg:block" />
-              </div>
-              <h3 className="text-3xl font-serif font-bold text-foreground mb-4">Schedule the Event</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                Create an event with a start and end time. Everyone in your group decides whether they're going in a simple RSVP card.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-6 lg:col-start-7 relative"
-            >
-              {/* Mockup Card */}
-              <div className="bg-card border border-border p-6 rounded-2xl shadow-xl w-full max-w-sm">
-                <div className="flex justify-between items-start mb-6">
-                  <div>
-                    <h4 className="font-bold text-lg">Saturday Night</h4>
-                    <p className="text-sm text-muted-foreground">Today • 10:00 PM</p>
-                  </div>
-                  <div className="bg-background border border-border px-2 py-1 rounded text-xs font-bold">In 4 hours</div>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 border border-border rounded-lg bg-background">
-                    <span className="font-bold text-sm">Going</span>
-                    <span className="font-serif font-bold text-accent">5 / 8</span>
-                  </div>
-                  <button className="w-full py-3 bg-foreground text-background font-bold text-sm rounded-lg flex items-center justify-center gap-2">
-                    RSVP <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
+      <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
+        <div className="grid lg:grid-cols-12 gap-16 items-start">
+          
+          {/* Left Sticky Header */}
+          <div className="lg:col-span-5 lg:sticky lg:top-40 space-y-6">
+            <div className="step-header inline-flex rounded-full px-3 py-1 text-[10px] uppercase tracking-widest font-bold border border-border bg-card text-muted-foreground">
+              How It Works
+            </div>
+            <h2 className="step-header text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.1]">
+              A night on <br /> <span className="text-accent italic">YourNight.</span>
+            </h2>
+            <p className="step-header text-muted-foreground text-lg leading-relaxed max-w-md">
+              Three steps to make your nights legendary, without spending the whole night glued to your phone.
+            </p>
           </div>
 
-          {/* Step 2 */}
-          <div className="grid lg:grid-cols-12 gap-12 items-center relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-5 lg:col-start-8 flex flex-col lg:order-2"
-            >
-              <div className="w-12 h-12 bg-card border border-border flex items-center justify-center rounded-xl mb-6 shadow-sm">
-                <Wine className="w-5 h-5 text-foreground" />
-              </div>
-              <div className="flex items-center gap-3 mb-3">
-                <span className="text-sm font-bold text-accent uppercase tracking-widest">Step 02</span>
-                <span className="w-8 h-px bg-border hidden lg:block" />
-              </div>
-              <h3 className="text-3xl font-serif font-bold text-foreground mb-4">Track Your Drinks</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                When the event starts, track what you drink with a single tap. Upload photos directly to the event timeline so nothing gets lost.
-              </p>
-            </motion.div>
+          {/* Right Scrolling Steps */}
+          <div className="lg:col-span-7 space-y-20 lg:space-y-24 relative mt-16 lg:mt-0">
+            {/* Vertical Line */}
+            <div className="absolute left-6 md:left-8 top-10 bottom-10 w-px bg-border border-dashed hidden md:block" />
 
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-6 lg:col-start-2 lg:order-1 relative flex justify-end"
-            >
-              {/* Mockup Card */}
-              <div className="bg-card border border-border p-6 rounded-2xl shadow-xl w-full max-w-sm relative">
-                <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">Your Consumption</h4>
-                <div className="space-y-3">
-                  {['Beer', 'Cocktail', 'Shot'].map((drink, i) => (
-                    <div key={drink} className="flex items-center justify-between p-3 border border-border rounded-lg bg-background">
-                      <span className="font-bold text-sm">{drink}</span>
-                      <div className="flex items-center gap-4">
-                        <span className="font-serif font-bold text-lg">{i === 0 ? 3 : i === 1 ? 1 : 2}</span>
-                        <button className="w-8 h-8 rounded border border-border bg-card flex items-center justify-center hover:bg-black/5 transition-colors">
-                          <Plus className="w-4 h-4" />
-                        </button>
-                      </div>
+            {/* Step 1 */}
+            <div className="step-container relative pl-0 md:pl-20">
+              {/* Step indicator */}
+              <div className="hidden md:flex absolute left-0 top-0 w-16 h-16 bg-background items-center justify-center -translate-x-1/2">
+                <div className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center font-bold text-sm text-foreground shadow-sm">
+                  01
+                </div>
+              </div>
+
+              <div className="bg-card border border-border p-8 rounded-2xl shadow-sm relative overflow-hidden group hover:border-accent/50 transition-colors duration-300">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-lg bg-background border border-border flex items-center justify-center">
+                    <CalendarClock className="w-5 h-5 text-foreground group-hover:text-accent transition-colors" />
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">Schedule the Event</h3>
+                </div>
+                <p className="text-muted-foreground leading-relaxed mb-8">
+                  Create an event with a start and end time. Everyone in your group decides whether they're going in a simple RSVP card.
+                </p>
+
+                {/* Mockup Card */}
+                <div className="bg-background border border-border p-6 rounded-xl shadow-inner relative max-w-sm">
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <h4 className="font-bold text-lg text-foreground">Saturday Night</h4>
+                      <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">Today • 10:00 PM</p>
                     </div>
-                  ))}
-                </div>
-                {/* Floating Badge */}
-                <div className="absolute -left-6 top-1/2 bg-foreground text-background font-bold px-4 py-2 rounded-lg shadow-lg rotate-[-5deg]">
-                  +1 Cocktail
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Step 3 */}
-          <div className="grid lg:grid-cols-12 gap-12 items-center relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-5 lg:text-right flex flex-col lg:items-end"
-            >
-              <div className="w-12 h-12 bg-card border border-border flex items-center justify-center rounded-xl mb-6 shadow-sm">
-                <BarChart3 className="w-5 h-5 text-foreground" />
-              </div>
-              <div className="flex items-center gap-3 mb-3 lg:flex-row-reverse">
-                <span className="text-sm font-bold text-accent uppercase tracking-widest">Step 03</span>
-                <span className="w-8 h-px bg-border hidden lg:block" />
-              </div>
-              <h3 className="text-3xl font-serif font-bold text-foreground mb-4">Vote & Summarize</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                When the event ends, everyone votes for the MVP. An automatic summary is published to the chat, updating the global leaderboard.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="lg:col-span-6 lg:col-start-7 relative"
-            >
-              {/* Mockup Card */}
-              <div className="bg-background border border-border p-6 rounded-2xl shadow-xl w-full max-w-sm">
-                <div className="text-center mb-6">
-                  <div className="inline-block w-16 h-16 rounded-full bg-accent/10 border border-border flex items-center justify-center mb-3">
-                    <span className="text-3xl">👑</span>
+                    <div className="bg-card border border-border px-2 py-1 rounded text-[10px] uppercase font-bold tracking-widest text-accent">In 4 hours</div>
                   </div>
-                  <h4 className="font-serif font-bold text-xl">Cast your MVP Vote</h4>
-                  <p className="text-xs text-muted-foreground mt-1">Voting closes in 12h</p>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent transition-colors">Laura</button>
-                  <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent transition-colors">Marc</button>
-                  <button className="p-3 border border-accent bg-accent/5 rounded-lg font-bold text-sm flex items-center justify-center gap-2">
-                    Sergio <Check className="w-3 h-3 text-accent" />
-                  </button>
-                  <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent transition-colors">David</button>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 border border-border rounded-lg bg-card">
+                      <span className="font-bold text-sm">Going</span>
+                      <span className="font-serif font-bold text-accent">5 / 8</span>
+                    </div>
+                    <button className="w-full py-3 bg-foreground text-background font-bold text-sm rounded-lg flex items-center justify-center gap-2 group-hover:bg-accent transition-colors">
+                      RSVP <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          </div>
+            </div>
 
+            {/* Step 2 */}
+            <div className="step-container relative pl-0 md:pl-20">
+              <div className="hidden md:flex absolute left-0 top-0 w-16 h-16 bg-background items-center justify-center -translate-x-1/2">
+                <div className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center font-bold text-sm text-foreground shadow-sm">
+                  02
+                </div>
+              </div>
+
+              <div className="bg-card border border-border p-8 rounded-2xl shadow-sm relative overflow-hidden group hover:border-accent/50 transition-colors duration-300">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-lg bg-background border border-border flex items-center justify-center">
+                    <Wine className="w-5 h-5 text-foreground group-hover:text-accent transition-colors" />
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">Track Your Drinks</h3>
+                </div>
+                <p className="text-muted-foreground leading-relaxed mb-8">
+                  When the event starts, track what you drink with a single tap. Upload photos directly to the timeline so nothing gets lost.
+                </p>
+
+                {/* Mockup Card */}
+                <div className="bg-background border border-border p-6 rounded-xl shadow-inner relative max-w-sm">
+                  <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">Your Consumption</h4>
+                  <div className="space-y-3 relative">
+                    {[
+                      { name: 'Beer', count: 3 },
+                      { name: 'Cocktail', count: 1 },
+                      { name: 'Shot', count: 2 }
+                    ].map((drink, i) => (
+                      <div key={drink.name} className="flex items-center justify-between p-3 border border-border rounded-lg bg-card">
+                        <span className="font-bold text-sm text-foreground">{drink.name}</span>
+                        <div className="flex items-center gap-4">
+                          <span className="font-serif font-bold text-lg">{drink.count}</span>
+                          <button className="w-8 h-8 rounded border border-border bg-background flex items-center justify-center hover:bg-black/5 transition-colors">
+                            <Plus className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    
+                    {/* Floating Badge */}
+                    <div className="absolute -left-8 top-1/2 bg-foreground text-background text-xs font-bold px-3 py-1.5 rounded shadow-lg rotate-[-5deg] group-hover:-rotate-[-10deg] group-hover:scale-110 transition-transform">
+                      +1 Cocktail
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="step-container relative pl-0 md:pl-20">
+              <div className="hidden md:flex absolute left-0 top-0 w-16 h-16 bg-background items-center justify-center -translate-x-1/2">
+                <div className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center font-bold text-sm text-foreground shadow-sm">
+                  03
+                </div>
+              </div>
+
+              <div className="bg-card border border-border p-8 rounded-2xl shadow-sm relative overflow-hidden group hover:border-accent/50 transition-colors duration-300">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-lg bg-background border border-border flex items-center justify-center">
+                    <BarChart3 className="w-5 h-5 text-foreground group-hover:text-accent transition-colors" />
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">Vote & Summarize</h3>
+                </div>
+                <p className="text-muted-foreground leading-relaxed mb-8">
+                  When the event ends, everyone votes for the MVP. An automatic summary is published to the chat, updating the global leaderboard.
+                </p>
+
+                {/* Mockup Card */}
+                <div className="bg-background border border-border p-6 rounded-xl shadow-inner relative max-w-sm">
+                  <div className="text-center mb-6">
+                    <div className="inline-block w-12 h-12 rounded-full bg-accent/10 border border-border flex items-center justify-center mb-3">
+                      <span className="text-2xl">👑</span>
+                    </div>
+                    <h4 className="font-serif font-bold text-lg">Cast your MVP Vote</h4>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Voting closes in 12h</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent hover:text-accent transition-colors">Laura</button>
+                    <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent hover:text-accent transition-colors">Marc</button>
+                    <button className="p-3 border border-accent bg-accent/10 text-accent rounded-lg font-bold text-sm flex items-center justify-center gap-2">
+                      Sergio <Check className="w-3 h-3 text-accent" />
+                    </button>
+                    <button className="p-3 border border-border bg-card rounded-lg font-bold text-sm hover:border-accent hover:text-accent transition-colors">David</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
