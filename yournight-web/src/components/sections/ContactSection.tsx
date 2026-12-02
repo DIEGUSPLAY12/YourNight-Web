@@ -1,15 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { reveal, useGSAP, withMotion } from "@/lib/motion";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, AlertCircle, Mail, Loader2, ArrowRight } from "lucide-react";
+import { CheckCircle2, AlertCircle, Mail, Loader2, ArrowRight, BellRing } from "lucide-react";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -31,7 +27,6 @@ export function ContactSection() {
       if (!value.trim()) error = "Email is required";
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = "Invalid email format";
     }
-    if (name === "message" && typeof value === "string" && !value.trim()) error = "Message is required";
     if (name === "privacy" && typeof value === "boolean" && !value) error = "You must accept the privacy policy";
     return error;
   };
@@ -53,20 +48,13 @@ export function ContactSection() {
     }
   };
 
-  useGSAP(() => {
-    gsap.from(".contact-elem", {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-        toggleActions: "play none none reverse"
-      },
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "power3.out"
-    });
-  }, { scope: sectionRef });
+  useGSAP(
+    () =>
+      withMotion(() => {
+        reveal(".contact-elem", sectionRef.current, { y: 30, duration: 0.8, stagger: 0.1 });
+      }),
+    { scope: sectionRef },
+  );
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
@@ -106,13 +94,13 @@ export function ContactSection() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
 
   return (
-    <section ref={sectionRef} className="py-32 bg-background border-b border-border relative overflow-hidden">
+    <section ref={sectionRef} id="contact" className="py-28 md:py-32 bg-background border-b border-border relative overflow-hidden">
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           
@@ -121,20 +109,29 @@ export function ContactSection() {
             <SectionHeader
               animationClass="contact-elem"
               alignment="left"
-              eyebrow="Get in touch"
-              headingPrefix="Let's make nights"
-              accentText="legendary."
-              subtitle="Have questions about the app, want to report a bug, or just want to say hi? We'd love to hear from you."
+              eyebrow="Coming soon"
+              headingPrefix="Be first in when it"
+              accentText="launches."
+              subtitle="YourNight is still in the making. Leave your email and we'll write when the Android APK is ready. Questions and ideas are welcome too."
             />
 
             <div className="contact-elem space-y-6 pt-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-highlight">
+                  <BellRing className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">One email</p>
+                  <p className="text-lg font-serif font-bold">When the APK is out. Nothing else.</p>
+                </div>
+              </div>
               <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-card border border-border flex items-center justify-center group-hover:border-accent group-hover:text-accent transition-colors duration-300">
-                  <Mail className="w-5 h-5" />
+                <div className="w-12 h-12 rounded-full bg-card border border-border flex items-center justify-center group-hover:border-accent group-hover:text-highlight transition-colors duration-300">
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Email Us</p>
-                  <a href="mailto:luismarionag858@gmail.com" className="text-lg font-serif font-bold hover:text-accent transition-colors">luismarionag858@gmail.com</a>
+                  <a href="mailto:luismarionag858@gmail.com" className="text-lg font-serif font-bold hover:text-highlight transition-colors break-all">luismarionag858@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -152,11 +149,11 @@ export function ContactSection() {
                   className="flex flex-col items-center justify-center text-center py-12 space-y-4"
                 >
                   <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mb-4">
-                    <CheckCircle2 className="w-8 h-8 text-accent" />
+                    <CheckCircle2 className="w-8 h-8 text-highlight" />
                   </div>
-                  <h3 className="text-2xl font-serif font-bold text-foreground">Message Sent!</h3>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">You&apos;re on the list.</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Thanks for reaching out. We've received your message and will get back to you shortly.
+                    Thanks for writing. We&apos;ll email you when YourNight is ready, and reply if you asked something.
                   </p>
                   <button 
                     onClick={() => {
@@ -201,7 +198,7 @@ export function ContactSection() {
                       value={formData.name}
                       onBlur={() => handleBlur("name")}
                       onChange={(e) => handleChange("name", e.target.value)}
-                      placeholder="Jane Doe"
+                      placeholder="Laura Herrera"
                       className={`w-full bg-background border ${errors.name ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300`}
                     />
                     <AnimatePresence>
@@ -220,7 +217,7 @@ export function ContactSection() {
                       value={formData.email}
                       onBlur={() => handleBlur("email")}
                       onChange={(e) => handleChange("email", e.target.value)}
-                      placeholder="jane@example.com"
+                      placeholder="laura@example.com"
                       className={`w-full bg-background border ${errors.email ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300`}
                     />
                     <AnimatePresence>
@@ -231,14 +228,14 @@ export function ContactSection() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="text-sm font-bold text-foreground">Message</label>
+                    <label htmlFor="message" className="text-sm font-bold text-foreground">Message <span className="font-medium text-muted-foreground">(optional)</span></label>
                     <textarea
                       id="message"
                       name="message"
                       value={formData.message}
                       onBlur={() => handleBlur("message")}
                       onChange={(e) => handleChange("message", e.target.value)}
-                      placeholder="How can we help you?"
+                      placeholder="Tell us about your group, or ask anything."
                       rows={4}
                       className={`w-full bg-background border ${errors.message ? 'border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]' : 'border-border focus:border-accent focus:shadow-[0_0_15px_rgba(109,40,217,0.3)]'} rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-300 resize-none`}
                     />
@@ -261,13 +258,13 @@ export function ContactSection() {
                           className="peer sr-only"
                         />
                         <div className={`w-5 h-5 border rounded bg-background transition-colors flex items-center justify-center ${
-                          errors.privacy ? 'border-red-500 shadow-[0_0_10px_rgba(239,68,68,0.2)]' : 'border-border peer-checked:bg-accent peer-checked:border-accent group-hover:border-accent/50'
+                          errors.privacy ? 'border-red-500 shadow-[0_0_10px_rgba(239,68,68,0.2)]' : 'border-border peer-checked:bg-accent peer-checked:border-accent group-hover:border-accent/50 peer-focus-visible:ring-2 peer-focus-visible:ring-highlight peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background'
                         }`}>
                           <CheckCircle2 className={`w-3.5 h-3.5 text-accent-foreground opacity-0 scale-50 transition-all ${acceptedPrivacy ? 'opacity-100 scale-100' : ''}`} />
                         </div>
                       </div>
                       <span className="text-sm text-muted-foreground leading-snug">
-                        I have read and accept the <Link href="/legal/privacidad" className="text-accent hover:underline">Privacy Policy</Link>.
+                        I have read and accept the <Link href="/legal/privacidad" className="text-highlight underline-offset-2 hover:underline">Privacy Policy</Link>.
                       </span>
                     </label>
                     <AnimatePresence>
@@ -279,13 +276,13 @@ export function ContactSection() {
 
                   {/* Web3Forms Data Processing Note */}
                   <p className="text-xs text-muted-foreground/70 leading-relaxed border-t border-border/50 pt-4">
-                    This form uses Web3Forms to securely deliver your message. By submitting, you acknowledge that your name, email, and message will be processed by Web3Forms in accordance with our <Link href="/legal/privacidad" className="text-accent/70 hover:text-accent underline">Privacy Policy</Link>.
+                    This form uses Web3Forms to securely deliver your message. By submitting, you acknowledge that your name, email, and message will be processed by Web3Forms in accordance with our <Link href="/legal/privacidad" className="text-highlight/80 hover:text-highlight underline">Privacy Policy</Link>.
                   </p>
 
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="w-full py-4 bg-accent text-accent-foreground font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-accent/90 transition-colors disabled:opacity-70 disabled:cursor-not-allowed group"
+                    className="w-full py-4 bg-accent text-accent-foreground font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-[#7C3AED] active:scale-[0.99] transition-[background-color,transform] duration-200 disabled:opacity-70 disabled:cursor-not-allowed group"
                   >
                     {status === "submitting" ? (
                       <>
@@ -293,7 +290,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        Send Message <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        Notify me <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                       </>
                     )}
                   </button>

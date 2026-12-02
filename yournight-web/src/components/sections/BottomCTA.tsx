@@ -1,112 +1,104 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { Download, Plus, Check, Crown } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
+import { Crown, MessageSquare } from "lucide-react";
+import { gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
+import { NotifyButton } from "@/components/ui/NotifyButton";
 
 export function BottomCTA() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
-    gsap.from(".cta-text > *", {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      },
-      y: 20,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: "power2.out"
-    });
+  useGSAP(
+    () =>
+      withMotion(() => {
+        reveal(".cta-text > *", sectionRef.current, { y: 20, duration: 0.6, stagger: 0.1 }, "top 75%");
 
-    gsap.from(".cta-floating-1", {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-        toggleActions: "play none none reverse"
-      },
-      y: 60,
-      rotation: -18,
-      opacity: 0,
-      duration: 1,
-      ease: "elastic.out(1, 0.7)"
-    });
+        // Rare, end-of-page moment: the only place on the page with a bouncy entrance
+        gsap.from(".cta-floating", {
+          scrollTrigger: { trigger: sectionRef.current, start: "top 60%", once: true },
+          y: 60,
+          rotation: (i) => [-14, 10, -6][i] ?? 0,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.12,
+          ease: "elastic.out(1, 0.75)",
+        });
 
-    gsap.from(".cta-floating-2", {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
-        toggleActions: "play none none reverse"
-      },
-      y: 60,
-      rotation: 12,
-      opacity: 0,
-      duration: 1,
-      delay: 0.1,
-      ease: "elastic.out(1, 0.7)"
-    });
-  }, { scope: sectionRef });
+        // Depth while scrolling through: each card drifts at its own speed
+        gsap.utils.toArray<HTMLElement>(".cta-depth").forEach((el, i) => {
+          gsap.to(el, {
+            yPercent: [-30, -60, -15][i] ?? -20,
+            ease: "none",
+            scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
+          });
+        });
+      }),
+    { scope: sectionRef },
+  );
 
   return (
-    <section ref={sectionRef} className="py-32 lg:py-48 bg-card relative overflow-hidden border-b border-border">
-      {/* Decorative large monogram */}
-      <div className="absolute -right-32 -bottom-32 text-[400px] font-serif font-bold text-foreground/5 leading-none select-none pointer-events-none">
+    <section ref={sectionRef} className="py-32 lg:py-44 bg-card relative overflow-hidden border-b border-border">
+      <div
+        className="absolute -right-32 -bottom-32 text-[400px] font-serif font-bold text-foreground/5 leading-none select-none pointer-events-none"
+        aria-hidden="true"
+      >
         YN
       </div>
+      <div className="absolute -top-40 left-1/3 w-[30rem] h-[30rem] rounded-full bg-accent/15 blur-[120px] pointer-events-none" />
 
       <div className="container px-4 md:px-6 mx-auto max-w-7xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
-          
           <div className="cta-text space-y-10">
-            <div className="inline-flex rounded-full px-4 py-1.5 text-xs uppercase tracking-widest font-bold border border-border bg-background text-muted-foreground">
-              Get Started
-            </div>
-
-            <h2 className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-foreground leading-[1.05]">
-              Make your next night out <span className="text-accent italic pr-2">legendary.</span>
+            <h2 className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-foreground leading-[1.05] pb-1">
+              Make your next night out <span className="text-highlight italic pr-2">legendary.</span>
             </h2>
-            
+            <p className="text-lg text-muted-foreground max-w-md">
+              Get the APK the day it&apos;s ready, set up your group, and let Saturday keep score.
+            </p>
             <div>
-              <button className="group relative pl-8 pr-2 py-2 bg-accent text-accent-foreground rounded-full font-bold text-xl overflow-hidden transition-transform duration-300 active:scale-[0.98] flex items-center gap-6">
-                <span className="relative z-10">Download APK</span>
-                <div className="w-14 h-14 rounded-full bg-accent-foreground/10 flex items-center justify-center transition-transform duration-300 group-hover:bg-accent-foreground/20">
-                  <Download className="w-6 h-6 transition-transform duration-300 group-hover:translate-y-[2px]" />
-                </div>
-              </button>
+              <NotifyButton size="xl" />
             </div>
           </div>
 
-          <div className="relative h-full min-h-[300px] hidden lg:block">
-            {/* Floating Composition */}
-            <div className="cta-floating-1 absolute top-10 left-10 bg-background border border-border p-4 rounded-xl shadow-2xl w-64 z-20 transform -rotate-12 hover:-rotate-6 transition-transform duration-500">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center">
-                  <Crown className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="font-bold text-sm">Laura won MVP</p>
-                  <p className="text-xs text-muted-foreground">Saturday Night</p>
+          <div className="relative min-h-[360px] hidden lg:block" aria-hidden="true">
+            <div className="cta-depth absolute top-4 left-6 z-20">
+              <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-64 -rotate-12 hover:-rotate-6 transition-transform duration-500 ease-out-strong">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center">
+                    <Crown className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Laura won MVP</p>
+                    <p className="text-xs text-muted-foreground">Marc&apos;s Birthday &middot; 3 votes</p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="cta-floating-2 absolute bottom-10 right-10 bg-background border border-border p-4 rounded-xl shadow-2xl w-64 z-10 transform rotate-8 hover:rotate-3 transition-transform duration-500">
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-sm">Drinks Tracked</span>
-                <span className="text-accent font-serif font-bold">12</span>
+            <div className="cta-depth absolute top-[38%] right-4 z-30">
+              <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-auto rotate-6 hover:rotate-2 transition-transform duration-500 ease-out-strong">
+                <div className="flex items-center gap-3">
+                  <MessageSquare className="w-4 h-4 text-highlight shrink-0" />
+                  <p className="text-sm font-bold whitespace-nowrap">Summary posted to the chat</p>
+                </div>
               </div>
-              <div className="w-full bg-card h-2 rounded-full overflow-hidden">
-                <div className="bg-accent w-3/4 h-full" />
+            </div>
+
+            <div className="cta-depth absolute bottom-2 left-20 z-10">
+              <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-64 -rotate-3 hover:rotate-0 transition-transform duration-500 ease-out-strong">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-bold text-sm">Group drinks tonight</span>
+                  <span className="text-highlight font-serif font-bold tabular-nums">41</span>
+                </div>
+                <div className="flex items-end gap-1 h-8">
+                  {[3, 5, 8, 11, 9, 6, 3].map((h, i) => (
+                    <span key={i} className="flex-1 rounded-sm bg-accent/70" style={{ height: `${h * 9}%` }} />
+                  ))}
+                </div>
+                <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">Peak time 01:30</p>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
