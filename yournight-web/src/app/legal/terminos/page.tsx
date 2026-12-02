@@ -22,7 +22,7 @@ export default function Terminos() {
         Actualmente, YourNight se distribuye de forma directa mediante un archivo instalable (APK) para Android, fuera de las tiendas oficiales de aplicaciones (como Google Play Store).
       </p>
       <p>
-        Al descargar e instalar la aplicación, entiendes y aceptas los riesgos asociados a la instalación de aplicaciones desde "orígenes desconocidos". Asegúrate de descargar el archivo APK única y exclusivamente desde este sitio web oficial. El titular no asume responsabilidad alguna por archivos modificados por terceros o descargados desde otros canales.
+        Al descargar e instalar la aplicación, entiendes y aceptas los riesgos asociados a la instalación de aplicaciones desde &quot;orígenes desconocidos&quot;. Asegúrate de descargar el archivo APK única y exclusivamente desde este sitio web oficial. El titular no asume responsabilidad alguna por archivos modificados por terceros o descargados desde otros canales.
       </p>
 
       <h2>3. Creación de Cuenta y Privacidad</h2>
@@ -58,7 +58,7 @@ export default function Terminos() {
 
       <h2>7. Limitación de Responsabilidad</h2>
       <p>
-        El servicio se proporciona "tal cual" y "según disponibilidad". No garantizamos que la aplicación esté libre de errores o que funcione sin interrupciones. En la máxima medida permitida por la ley aplicable, el titular de YourNight no será responsable de ningún daño directo, indirecto, incidental o consecuente que surja de la imposibilidad de usar el servicio, la pérdida de datos o el acceso no autorizado a tu cuenta.
+        El servicio se proporciona &quot;tal cual&quot; y &quot;según disponibilidad&quot;. No garantizamos que la aplicación esté libre de errores o que funcione sin interrupciones. En la máxima medida permitida por la ley aplicable, el titular de YourNight no será responsable de ningún daño directo, indirecto, incidental o consecuente que surja de la imposibilidad de usar el servicio, la pérdida de datos o el acceso no autorizado a tu cuenta.
       </p>
 
       <h2>8. Modificaciones de los Términos</h2>

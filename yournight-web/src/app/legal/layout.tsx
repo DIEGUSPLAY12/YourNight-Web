@@ -3,10 +3,10 @@ import { ArrowLeft } from "lucide-react";
 
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-background relative z-10">
+    <main id="main" lang="es" className="min-h-screen pt-32 pb-24 bg-background relative z-10">
       <div className="container px-4 md:px-6 mx-auto max-w-3xl">
         <div className="mb-12">
-          <Link href="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors font-bold text-sm">
+          <Link href="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-highlight transition-colors font-bold text-sm">
             <ArrowLeft className="w-4 h-4" /> Volver al inicio
           </Link>
         </div>
@@ -16,12 +16,12 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
           [&>h3]:text-xl [&>h3]:font-serif [&>h3]:font-bold [&>h3]:text-foreground [&>h3]:mt-8 [&>h3]:mb-3
           [&>p]:text-muted-foreground [&>p]:leading-relaxed [&>p]:mb-6
           [&>ul]:text-muted-foreground [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-2 [&>ul>li]:leading-relaxed
-          [&>a]:text-accent [&>a]:underline hover:[&>a]:text-accent/80
+          [&>a]:text-highlight [&>a]:underline hover:[&>a]:text-highlight/80
           [&>strong]:text-foreground
         ">
           {children}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

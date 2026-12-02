@@ -17,7 +17,7 @@ export default function AvisoLegal() {
 
       <h2>2. Objeto</h2>
       <p>
-        El presente Aviso Legal regula las condiciones generales de acceso y uso del sitio web y la aplicación móvil YourNight (en adelante, "la Aplicación"). YourNight es una aplicación de entretenimiento para mayores de 18 años, diseñada para el seguimiento de consumo en eventos privados, votaciones y captura de recuerdos fotográficos.
+        El presente Aviso Legal regula las condiciones generales de acceso y uso del sitio web y la aplicación móvil YourNight (en adelante, &quot;la Aplicación&quot;). YourNight es una aplicación de entretenimiento para mayores de 18 años, diseñada para el seguimiento de consumo en eventos privados, votaciones y captura de recuerdos fotográficos.
       </p>
       <p>
         El acceso y/o uso del sitio web y de la Aplicación atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso reflejadas en este sitio.
@@ -41,7 +41,7 @@ export default function AvisoLegal() {
         El Titular no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado las medidas tecnológicas necesarias para evitarlo.
       </p>
       <p>
-        Asimismo, YourNight es distribuida exclusivamente mediante archivo instalable (APK) fuera de las tiendas de aplicaciones oficiales. La instalación desde "orígenes desconocidos" se realiza bajo la exclusiva responsabilidad del USUARIO.
+        Asimismo, YourNight es distribuida exclusivamente mediante archivo instalable (APK) fuera de las tiendas de aplicaciones oficiales. La instalación desde &quot;orígenes desconocidos&quot; se realiza bajo la exclusiva responsabilidad del USUARIO.
       </p>
 
       <h2>6. Legislación Aplicable y Jurisdicción</h2>
