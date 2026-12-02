@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="py-12 bg-background">
       <div className="container px-4 md:px-6 mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <Logo filled={false} />
+        <Logo />
 
         <p className="text-muted-foreground text-sm text-center md:text-left font-medium">
           &copy; {new Date().getFullYear()} YourNight. All rights reserved. Must be 18+ to use.

@@ -29,6 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.variable}>
+      <head>
+        <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH}/favicon.ico`} sizes="any" />
+      </head>
       <body
         className={`font-sans antialiased bg-background text-foreground min-h-screen selection:bg-accent/30 selection:text-foreground relative`}
       >
