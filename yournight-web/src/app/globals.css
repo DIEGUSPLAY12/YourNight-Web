@@ -3,21 +3,29 @@
 @theme {
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  
+
   --color-background: #0A090C; /* Warm Obsidian */
   --color-foreground: #F3F1E7; /* Bone White */
   --color-card: #131118; /* Cooler Slate-Violet */
   --color-card-foreground: #F3F1E7;
   --color-border: #232029; /* Crisp but desaturated border */
-  
+
   --color-primary: #5B21B6; /* Deep Violet */
   --color-primary-foreground: #F3F1E7;
-  
-  --color-accent: #6D28D9; /* Accent Violet */
+
+  /* Accent: fills (buttons, bars, badges). Too dark to be read as text on the background. */
+  --color-accent: #6D28D9;
   --color-accent-foreground: #F3F1E7;
+
+  /* Highlight: the accent as text/icons on dark surfaces (~7:1 contrast on background). */
+  --color-highlight: #A78BFA;
 
   --color-muted: #1A1721;
   --color-muted-foreground: #A39C95; /* Warm, grounded grey */
+
+  /* Motion vocabulary (shared by CSS transitions) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
@@ -32,6 +40,22 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visible keyboard focus everywhere, invisible for mouse users */
+:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Paper Grain Texture Overlay */
@@ -49,6 +73,39 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   opacity: 0.04;
   mix-blend-mode: multiply;
+}
+
+/* Structural grid for dark surfaces: faint hairlines that fade out toward the edges */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(243 241 231 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(243 241 231 / 0.045) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+}
+
+/* Illustrative product UI: not selectable like page text */
+.mockup {
+  user-select: none;
+}
+
+/* State swap (e.g. the night clock changing phase): a short settle-in, not a show */
+@keyframes phase-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-phase-in {
+  animation: phase-in 320ms var(--ease-out-strong) both;
+}
+
+/* Small "+1" confirmation that rises out of a counter */
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(4px) scale(0.95); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+.animate-float-up {
+  animation: float-up 700ms var(--ease-out-strong) both;
 }
 
 /* Lenis Scroll Smooth Base */
@@ -70,4 +127,15 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* Reduced motion: keep state changes (opacity, color), drop movement and loops */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

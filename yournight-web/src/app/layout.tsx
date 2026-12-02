@@ -9,9 +9,17 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
+const description =
+  "A private night-out journal for friend groups. Track drinks with one tap, vote for the MVP, and settle the monthly ranking. Coming soon to Android.";
+
 export const metadata: Metadata = {
   title: "YourNight - The ultimate night-out journal",
-  description: "Track drinks, vote for the MVP, and compete with your friends in monthly rankings. Download the YourNight APK today.",
+  description,
+  openGraph: {
+    title: "YourNight - The night-out journal for friend groups",
+    description,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -24,13 +32,20 @@ export default function RootLayout({
       <body
         className={`font-sans antialiased bg-background text-foreground min-h-screen selection:bg-accent/30 selection:text-foreground relative`}
       >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-foreground focus:text-background focus:font-bold"
+        >
+          Skip to content
+        </a>
+
         {/* Grain overlay */}
         <div className="bg-grain fixed inset-0 pointer-events-none z-[100] mix-blend-screen opacity-10"></div>
-        
+
         {/* Asymmetrical Ambient Lighting (Club Glow) */}
         <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
-          <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#4C1D95] opacity-20 blur-[140px] mix-blend-screen" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#9F1239] opacity-[0.15] blur-[140px] mix-blend-screen" />
+          <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#4C1D95] opacity-25 blur-[140px] mix-blend-screen" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#9F1239] opacity-[0.18] blur-[140px] mix-blend-screen" />
         </div>
 
         <SmoothScroll>
