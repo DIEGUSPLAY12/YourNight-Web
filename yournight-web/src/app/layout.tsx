@@ -28,8 +28,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={outfit.variable}>
+    // suppressHydrationWarning: the inline script below adds a class to <html> before React hydrates
+    <html lang="en" className={outfit.variable} suppressHydrationWarning>
       <head>
+        {/* Pre-hide the intro before the first paint (released by the header/hero tweens; failsafe after 4s) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('intro-pending');setTimeout(function(){document.documentElement.classList.remove('intro-pending')},4000)",
+          }}
+        />
         <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH}/favicon.ico`} sizes="any" />
       </head>
       <body

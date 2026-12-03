@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Check } from "lucide-react";
-import { gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
+import { EASE, gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { NotifyButton } from "@/components/ui/NotifyButton";
 
@@ -27,7 +27,7 @@ export function Pricing() {
           rotation: -5,
           opacity: 0,
           duration: 0.8,
-          ease: "power3.out",
+          ease: EASE.out,
         });
       }),
     { scope: sectionRef },

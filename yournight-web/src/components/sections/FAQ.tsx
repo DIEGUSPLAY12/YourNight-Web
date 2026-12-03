@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { Plus } from "lucide-react";
-import { reveal, useGSAP, withMotion } from "@/lib/motion";
+import { STAGGER, reveal, useGSAP, withMotion } from "@/lib/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const faqs = [
@@ -40,7 +40,7 @@ export function FAQ() {
     () =>
       withMotion(() => {
         reveal(".faq-header", sectionRef.current, {}, "top 75%");
-        reveal(".faq-item", ".faq-list", { y: 24, stagger: 0.06 });
+        reveal(".faq-item", ".faq-list", { y: 24, stagger: STAGGER.tight });
       }),
     { scope: sectionRef },
   );
@@ -111,7 +111,7 @@ function FAQItem({
 
           <span
             aria-hidden="true"
-            className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-[transform,background-color,border-color,color] duration-300 ease-out-strong ${
+            className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-[rotate,background-color,border-color,color] duration-300 ease-out-strong ${
               isOpen
                 ? "bg-accent text-accent-foreground rotate-45"
                 : "bg-background border border-border text-foreground group-hover:bg-accent group-hover:border-accent group-hover:text-accent-foreground"
@@ -126,9 +126,14 @@ function FAQItem({
         id={panelId}
         role="region"
         aria-labelledby={buttonId}
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out-strong ${
-          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        }`}
+        className={`grid ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+        // Opening: the panel makes room first, then the answer fades in.
+        // Closing: the answer fades out quickly while the panel folds, so text never collapses visibly.
+        style={{
+          transition: isOpen
+            ? "grid-template-rows 500ms var(--ease-glide), opacity 320ms var(--ease-out-strong) 120ms"
+            : "grid-template-rows 420ms var(--ease-glide), opacity 180ms var(--ease-out-strong)",
+        }}
       >
         <div className="overflow-hidden" inert={!isOpen}>
           <div className="px-6 md:px-8 pb-8 pt-2">

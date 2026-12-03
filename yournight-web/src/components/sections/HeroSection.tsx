@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Smartphone, Trophy, Undo2 } from "lucide-react";
-import { gsap, useGSAP, withMotion } from "@/lib/motion";
+import { EASE, STAGGER, gsap, releaseIntro, useGSAP, withMotion } from "@/lib/motion";
 import { NotifyButton } from "@/components/ui/NotifyButton";
 
 // Marc's birthday, from the product brief: Laura won MVP with 3 votes and the most drinks.
@@ -22,26 +22,23 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
-    () =>
-      withMotion(() => {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    () => {
+      releaseIntro();
+      return withMotion(() => {
+        const tl = gsap.timeline({ defaults: { ease: EASE.out } });
         tl.from(".hero-content > *", { y: 28, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.1 })
           .from(".hero-phone", { y: 40, rotation: 3, opacity: 0, duration: 1 }, "-=0.6")
-          .from(".hero-chip", { y: 8, opacity: 0, duration: 0.4, stagger: 0.08 }, "-=0.3")
-          .from(".hero-float", { y: 16, scale: 0.94, opacity: 0, duration: 0.6, stagger: 0.15, ease: "back.out(1.6)" }, "-=0.2");
+          .from(".hero-chip", { y: 8, opacity: 0, duration: 0.4, stagger: STAGGER.base }, "-=0.3")
+          .from(".hero-float", { y: 16, scale: 0.94, opacity: 0, duration: 0.6, stagger: 0.15, ease: EASE.pop }, "-=0.2");
 
-        // Depth: floating cards drift at a different speed than the phone while the hero scrolls away
-        gsap.to(".hero-float-a", {
-          yPercent: -40,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
-        });
-        gsap.to(".hero-float-b", {
-          yPercent: 30,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true },
-        });
-      }),
+        // Depth: floating cards drift at a different speed than the phone while the hero scrolls away.
+        // One trigger drives both cards (Lenis feeds ScrollTrigger every frame, see SmoothScroll).
+        gsap
+          .timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true } })
+          .to(".hero-float-a", { yPercent: -40, ease: EASE.scrub }, 0)
+          .to(".hero-float-b", { yPercent: 30, ease: EASE.scrub }, 0);
+      });
+    },
     { scope: sectionRef },
   );
 
@@ -129,7 +126,7 @@ export function HeroSection() {
             </div>
 
             {/* Floating: the one-tap counter's confirmation, with undo */}
-            <div className="hero-float hero-float-a mockup hidden md:flex absolute -right-8 top-[18%] items-center gap-3 bg-card border border-border pl-4 pr-3 py-3 rounded-xl shadow-xl shadow-black/40 rotate-3" aria-hidden="true">
+            <div className="hero-float hero-float-a will-change-transform mockup hidden md:flex absolute -right-8 top-[18%] items-center gap-3 bg-card border border-border pl-4 pr-3 py-3 rounded-xl shadow-xl shadow-black/40 rotate-3" aria-hidden="true">
               <span className="w-8 h-8 rounded-lg bg-accent text-accent-foreground flex items-center justify-center font-bold text-sm">+1</span>
               <div>
                 <p className="text-sm font-bold text-foreground leading-tight">Shot added</p>
@@ -141,7 +138,7 @@ export function HeroSection() {
             </div>
 
             {/* Floating: live ranking during the event */}
-            <div className="hero-float hero-float-b mockup hidden md:block absolute -left-14 bottom-[22%] w-52 bg-card border border-border p-4 rounded-xl shadow-xl shadow-black/40 -rotate-3" aria-hidden="true">
+            <div className="hero-float hero-float-b will-change-transform mockup hidden md:block absolute -left-14 bottom-[22%] w-52 bg-card border border-border p-4 rounded-xl shadow-xl shadow-black/40 -rotate-3" aria-hidden="true">
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Live ranking &middot; drinks</p>
               <ol className="space-y-2">
                 {liveRanking.map((r, i) => (

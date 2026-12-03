@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { WifiOff, MessageSquare, Trophy, Clock, Check, CloudUpload } from "lucide-react";
-import { gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
+import { DUR, EASE, STAGGER, gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const leaderboard = [
@@ -39,11 +39,11 @@ export function FeaturesSection() {
         gsap.set([".queue-pending", ".queue-status-pending"], { opacity: 1 });
         gsap.set([".queue-done", ".queue-status-done"], { opacity: 0 });
         const tl = gsap.timeline({ scrollTrigger: { trigger: ".offline-card", start: "top 65%", once: true } });
-        tl.from(".queue-row", { x: -12, opacity: 0, duration: 0.4, stagger: 0.12, ease: "power3.out" })
-          .to(".queue-pending", { opacity: 0, duration: 0.2, stagger: 0.35 }, "+=0.5")
+        tl.from(".queue-row", { x: -12, opacity: 0, duration: 0.4, stagger: STAGGER.loose, ease: EASE.out })
+          .to(".queue-pending", { opacity: 0, duration: 0.2, stagger: 0.35, ease: EASE.soft }, "+=0.5")
           .fromTo(".queue-done", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.35, ease: "back.out(2)" }, "<0.1")
-          .to(".queue-status-pending", { opacity: 0, duration: 0.2 }, "-=0.1")
-          .fromTo(".queue-status-done", { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.3 });
+          .to(".queue-status-pending", { opacity: 0, duration: 0.2, ease: EASE.soft }, "-=0.1")
+          .fromTo(".queue-status-done", { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: DUR.micro, ease: EASE.out });
       }),
     { scope: sectionRef },
   );

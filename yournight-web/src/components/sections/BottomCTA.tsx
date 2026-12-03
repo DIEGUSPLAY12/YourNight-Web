@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Crown, MessageSquare } from "lucide-react";
-import { gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
+import { EASE, STAGGER, gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
 import { NotifyButton } from "@/components/ui/NotifyButton";
 
 export function BottomCTA() {
@@ -13,24 +13,27 @@ export function BottomCTA() {
       withMotion(() => {
         reveal(".cta-text > *", sectionRef.current, { y: 20, duration: 0.6, stagger: 0.1 }, "top 75%");
 
+        // GSAP owns the .cta-depth wrappers (entrance + parallax); the cards inside keep their CSS
+        // hover tilt. Animating the cards themselves made their CSS transform transition chase every
+        // GSAP frame, lagging up to ~10deg behind and smearing the elastic landing.
+
         // Rare, end-of-page moment: the only place on the page with a bouncy entrance
-        gsap.from(".cta-floating", {
+        gsap.from(".cta-depth", {
           scrollTrigger: { trigger: sectionRef.current, start: "top 60%", once: true },
           y: 60,
           rotation: (i) => [-14, 10, -6][i] ?? 0,
           opacity: 0,
           duration: 1,
-          stagger: 0.12,
+          stagger: STAGGER.loose,
           ease: "elastic.out(1, 0.75)",
         });
 
-        // Depth while scrolling through: each card drifts at its own speed
+        // Depth while scrolling through: each card drifts at its own speed, all from one trigger
+        const drift = gsap.timeline({
+          scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
+        });
         gsap.utils.toArray<HTMLElement>(".cta-depth").forEach((el, i) => {
-          gsap.to(el, {
-            yPercent: [-30, -60, -15][i] ?? -20,
-            ease: "none",
-            scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
-          });
+          drift.to(el, { yPercent: [-30, -60, -15][i] ?? -20, ease: EASE.scrub }, 0);
         });
       }),
     { scope: sectionRef },
@@ -61,7 +64,7 @@ export function BottomCTA() {
           </div>
 
           <div className="relative min-h-[360px] hidden lg:block" aria-hidden="true">
-            <div className="cta-depth absolute top-4 left-6 z-20">
+            <div className="cta-depth will-change-transform absolute top-4 left-6 z-20">
               <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-64 -rotate-12 hover:-rotate-6 transition-transform duration-500 ease-out-strong">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center">
@@ -75,7 +78,7 @@ export function BottomCTA() {
               </div>
             </div>
 
-            <div className="cta-depth absolute top-[38%] right-4 z-30">
+            <div className="cta-depth will-change-transform absolute top-[38%] right-4 z-30">
               <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-auto rotate-6 hover:rotate-2 transition-transform duration-500 ease-out-strong">
                 <div className="flex items-center gap-3">
                   <MessageSquare className="w-4 h-4 text-highlight shrink-0" />
@@ -84,7 +87,7 @@ export function BottomCTA() {
               </div>
             </div>
 
-            <div className="cta-depth absolute bottom-2 left-20 z-10">
+            <div className="cta-depth will-change-transform absolute bottom-2 left-20 z-10">
               <div className="cta-floating mockup bg-background border border-border p-4 rounded-xl shadow-2xl shadow-black/50 w-64 -rotate-3 hover:rotate-0 transition-transform duration-500 ease-out-strong">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-bold text-sm">Group drinks tonight</span>

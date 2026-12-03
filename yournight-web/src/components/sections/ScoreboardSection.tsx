@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Crown, Wine, Zap, Vote, CalendarDays } from "lucide-react";
-import { gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
+import { DUR, EASE, STAGGER, gsap, reveal, useGSAP, withMotion } from "@/lib/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 // Default scoring from the product brief. Groups can change every value, even to zero.
@@ -34,15 +34,22 @@ export function ScoreboardSection() {
     () =>
       withMotion(() => {
         reveal(".score-header", sectionRef.current, {}, "top 75%");
-        reveal(".score-rule", ".score-rules", { x: -16, y: 0, stagger: 0.08 });
+        reveal(".score-rule", ".score-rules", { x: -16, y: 0, stagger: STAGGER.base });
 
         const tl = gsap.timeline({ scrollTrigger: { trigger: ".score-board", start: "top 70%", once: true } });
-        tl.from(".score-board", { y: 32, opacity: 0, duration: 0.7, ease: "power3.out" })
-          .from(".score-row", { y: 12, opacity: 0, duration: 0.45, stagger: 0.12, ease: "power3.out" }, "-=0.3")
-          .from(".score-bar", { scaleX: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, "<0.1")
-          .from(".score-chip", { opacity: 0, y: 4, duration: 0.3, stagger: 0.05 }, "<0.2");
+        tl.from(".score-board", { y: 32, opacity: 0, duration: DUR.reveal, ease: EASE.out })
+          .from(".score-row", { y: 12, opacity: 0, duration: DUR.item, stagger: STAGGER.loose, ease: EASE.out }, "-=0.3")
+          .addLabel("bars", "<0.1")
+          // Bars draw from the left with their rounded ends intact (scaleX squashed the caps)
+          .fromTo(
+            ".score-bar",
+            { clipPath: "inset(0% 100% 0% 0% round 9999px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 9999px)", duration: DUR.hero, stagger: STAGGER.loose, ease: EASE.out, clearProps: "clipPath" },
+            "bars",
+          )
+          .from(".score-chip", { opacity: 0, y: 4, duration: DUR.micro, stagger: 0.05, ease: EASE.soft }, "bars+=0.2");
 
-        // Totals count up with their bars
+        // Totals count up in step with their own bar (same start, duration and curve)
         const totals = gsap.utils.toArray<HTMLElement>(".score-total");
         tl.call(() => totals.forEach((el) => (el.textContent = "0")), [], 0);
         totals.forEach((el, i) => {
@@ -50,10 +57,10 @@ export function ScoreboardSection() {
           const counter = { v: 0 };
           tl.to(counter, {
             v: end,
-            duration: 0.9,
-            ease: "power3.out",
+            duration: DUR.hero,
+            ease: EASE.out,
             onUpdate: () => (el.textContent = String(Math.round(counter.v))),
-          }, 0.55 + i * 0.12);
+          }, `bars+=${i * STAGGER.loose}`);
         });
 
         reveal(".king", ".kings", { y: 20, stagger: 0.1 });

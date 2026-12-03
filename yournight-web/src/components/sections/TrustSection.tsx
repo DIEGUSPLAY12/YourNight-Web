@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { KeyRound, EyeOff, BadgeCheck, Droplets } from "lucide-react";
-import { reveal, useGSAP, withMotion } from "@/lib/motion";
+import { STAGGER, reveal, useGSAP, withMotion } from "@/lib/motion";
 
 const pillars = [
   {
@@ -34,7 +34,7 @@ export function TrustSection() {
     () =>
       withMotion(() => {
         reveal(".trust-head", sectionRef.current, {}, "top 80%");
-        reveal(".trust-item", ".trust-grid", { y: 20, stagger: 0.08 }, "top 85%");
+        reveal(".trust-item", ".trust-grid", { y: 20, stagger: STAGGER.base }, "top 85%");
       }),
     { scope: sectionRef },
   );

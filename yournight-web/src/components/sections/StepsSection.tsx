@@ -226,7 +226,7 @@ function RsvpDemo() {
         onClick={() => setGoing((g) => !g)}
         aria-pressed={going}
         className={cn(
-          "w-full py-2.5 font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-[background-color,transform] duration-200 active:scale-[0.98]",
+          "w-full py-2.5 font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.98]",
           going ? "bg-card border border-accent/50 text-highlight" : "bg-accent text-accent-foreground hover:bg-[#7C3AED]",
         )}
       >
@@ -284,7 +284,7 @@ function CounterDemo() {
                 type="button"
                 onClick={() => add(name)}
                 aria-label={`Add one ${name.toLowerCase()}`}
-                className="w-8 h-8 rounded-md border border-border bg-background flex items-center justify-center hover:border-accent hover:text-highlight transition-[color,border-color,transform] duration-150 active:scale-90"
+                className="w-8 h-8 rounded-md border border-border bg-background flex items-center justify-center hover:border-accent hover:text-highlight transition-[color,border-color,scale] duration-150 active:scale-90"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -339,7 +339,7 @@ function VoteDemo() {
               aria-pressed={selected}
               onClick={() => setVote(selected ? null : name)}
               className={cn(
-                "p-2 border rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-[color,border-color,background-color,transform] duration-150 active:scale-95",
+                "p-2 border rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition-[color,border-color,background-color,scale] duration-150 active:scale-95",
                 selected
                   ? "border-accent bg-accent/15 text-highlight"
                   : "border-border bg-card hover:border-accent/60 hover:text-highlight",

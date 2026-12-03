@@ -23,9 +23,24 @@
   --color-muted: #1A1721;
   --color-muted-foreground: #A39C95; /* Warm, grounded grey */
 
-  /* Motion vocabulary (shared by CSS transitions) */
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Motion vocabulary (shared by CSS transitions; JS counterparts in src/lib/motion.ts) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); /* house curve: hovers, presses, reveals */
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1); /* shape changes: the header island, accordions */
+
+  /* Any `transition-*` without its own duration/ease speaks the house language */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-out-strong);
+}
+
+/*
+ * First-paint intro: hidden until the header/hero tweens take over (see releaseIntro in motion.ts).
+ * Only with JS (the class is set by an inline script) and only when motion is allowed.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.intro-pending :is(.site-header, .hero-content > *, .hero-phone, .hero-float) {
+    opacity: 0;
+  }
 }
 
 :root {
@@ -106,6 +121,101 @@ p {
 }
 .animate-float-up {
   animation: float-up 700ms var(--ease-out-strong) both;
+}
+
+/*
+ * Header: docked bar at the top of the page, floating island once the page scrolls
+ * (Header.tsx toggles data-floating). One element changes shape: the shell animates its
+ * width, offset, radius, surface and shadow; the bar animates its padding and gaps.
+ * The --island-* tokens are also read by Header.tsx to measure the island's width.
+ */
+.site-header {
+  --island-margin: 10px;   /* min distance to the viewport sides */
+  --island-top: 10px;      /* distance to the top edge when floating */
+  --island-gap: 12px;      /* between logo, links and CTA when floating */
+  --island-nav-gap: 24px;  /* between links when floating */
+  --island-pl: 14px;
+  --island-pr: 8px;        /* = vertical inset, so the CTA pill sits concentric in the island */
+  --island-ease: var(--ease-glide);
+  --island-duration: 560ms;
+}
+@media (min-width: 768px) {
+  .site-header {
+    --island-top: 14px;
+    --island-gap: 36px;
+    --island-pl: 20px;
+  }
+}
+
+.site-header__shell {
+  width: 100%;
+  margin-inline: auto;
+  border: 1px solid transparent;
+  border-bottom-color: var(--color-border);
+  border-radius: 0;
+  background-color: rgb(10 9 12 / 0.8);
+  -webkit-backdrop-filter: blur(12px) saturate(100%);
+  backdrop-filter: blur(12px) saturate(100%);
+  /* Same layer list in both states so every shadow interpolates instead of popping */
+  box-shadow:
+    0 0 0 0 rgb(0 0 0 / 0),
+    0 0 0 0 rgb(91 33 182 / 0),
+    inset 0 1px 0 0 rgb(243 241 231 / 0);
+}
+
+.site-header__bar {
+  padding: 12px 16px;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .site-header__bar { padding-inline: 24px; }
+}
+
+.site-header__nav { gap: 32px; }
+
+/* Floating island */
+.site-header[data-floating="true"] .site-header__shell {
+  width: var(--island-w, calc(100% - 2 * var(--island-margin)));
+  transform: translateY(var(--island-top));
+  border-color: rgb(167 139 250 / 0.13);
+  border-radius: 28px; /* > half its height: a pill */
+  background-color: rgb(19 17 24 / 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow:
+    0 18px 40px -14px rgb(0 0 0 / 0.75),
+    0 8px 32px -14px rgb(91 33 182 / 0.45),
+    inset 0 1px 0 0 rgb(243 241 231 / 0.06);
+}
+.site-header[data-floating="true"] .site-header__bar {
+  padding: 8px var(--island-pr) 8px var(--island-pl);
+  gap: var(--island-gap);
+}
+.site-header[data-floating="true"] .site-header__nav { gap: var(--island-nav-gap); }
+
+/* Transitions only after the first paint, so a reload mid-page lands straight in the island */
+.site-header[data-ready="true"] .site-header__shell {
+  transition-property: width, transform, border-color, border-radius, background-color, backdrop-filter, box-shadow;
+  transition-duration: var(--island-duration);
+  transition-timing-function: var(--island-ease);
+}
+.site-header[data-ready="true"] .site-header__bar,
+.site-header[data-ready="true"] .site-header__nav {
+  transition-property: padding, gap;
+  transition-duration: var(--island-duration);
+  transition-timing-function: var(--island-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No shape-shifting: geometry switches at once, the surface still fades */
+  .site-header[data-ready="true"] .site-header__shell {
+    transition-property: border-color, background-color, box-shadow;
+    transition-duration: 200ms;
+  }
+  .site-header[data-ready="true"] .site-header__bar,
+  .site-header[data-ready="true"] .site-header__nav {
+    transition: none;
+  }
 }
 
 /* Lenis Scroll Smooth Base */

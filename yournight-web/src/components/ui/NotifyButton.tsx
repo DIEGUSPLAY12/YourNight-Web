@@ -31,7 +31,7 @@ export function NotifyButton({
       href={href}
       className={cn(
         "group relative inline-flex items-center justify-center bg-accent text-accent-foreground rounded-full font-bold whitespace-nowrap",
-        "transition-[transform,background-color] duration-200 ease-out-strong hover:bg-[#7C3AED] active:scale-[0.97]",
+        "transition-[scale,background-color] duration-200 ease-out-strong hover:bg-[#7C3AED] active:scale-[0.97]",
         s.root,
         className,
       )}
@@ -39,7 +39,7 @@ export function NotifyButton({
       <span className="relative z-10">Get notified</span>
       <span
         className={cn(
-          "rounded-full bg-accent-foreground/10 flex items-center justify-center transition-[transform,background-color] duration-300 ease-out-strong group-hover:bg-accent-foreground/20 group-hover:-rotate-12",
+          "rounded-full bg-accent-foreground/10 flex items-center justify-center transition-[rotate,background-color] duration-300 ease-out-strong group-hover:bg-accent-foreground/20 group-hover:-rotate-12",
           s.icon,
         )}
         aria-hidden="true"
